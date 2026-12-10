@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart आणि Checkout | आपला शेतकरी</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-wrap{width:90%;max-width:900px;margin:35px auto 55px}
+    .checkout-wrap h1{color:#15552f;text-align:center;margin-bottom:24px}
+    .checkout-panel{background:#fff;border:1px solid #e0e9df;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(0,0,0,.05)}
+    .checkout-panel h2{color:#15552f;margin:0 0 16px;font-size:22px}
+    .cart-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf1ec}
+    .cart-row:last-child{border-bottom:0}
+    .qty-controls{display:flex;align-items:center;gap:8px}
+    .qty-controls button,.remove-btn{border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+    .qty-controls button{background:#e7f2e7;color:#15552f;font-weight:700}
+    .remove-btn{background:#fff0ef;color:#a32222}
+    .total-line{display:flex;justify-content:space-between;font-size:20px;font-weight:700;color:#15552f;padding-top:14px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-grid label{display:block;font-weight:600;color:#344536}
+    .form-grid input,.form-grid textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #cfdccd;border-radius:8px;font:inherit}
+    .form-grid .full{grid-column:1/-1}
+    .demo-note{background:#fff8df;border:1px solid #f1dfa2;border-radius:9px;padding:13px;color:#6c5510;line-height:1.5}
+    .primary-btn{width:100%;border:0;border-radius:9px;background:#237a45;color:#fff;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+    .primary-btn:disabled{opacity:.6;cursor:wait}
+    .status-msg{margin-top:15px;text-align:center;font-weight:600;white-space:pre-wrap}
+    .empty-cart{text-align:center;padding:25px;color:#667568}
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.cart-row{grid-template-columns:1fr auto}.cart-row .remove-btn{grid-column:1/-1;justify-self:start}}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌾 आपला शेतकरी</a>
+    <ul class="nav-links">
+      <li><a href="index.html">मुख्यपृष्ठ</a></li>
+      <li><a href="products.html">भाजीपाला</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+  </nav>
+
+  <main class="checkout-wrap">
+    <h1>🛒 तुमची Cart आणि Checkout</h1>
+
+    <section class="checkout-panel">
+      <h2>1. तुमची Products</h2>
+      <div id="cartItems"></div>
+      <div class="total-line"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
+    </section>
+
+    <section class="checkout-panel">
+      <h2>2. Customer Details</h2>
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <label>पूर्ण नाव
+            <input id="customerName" type="text" required maxlength="80" autocomplete="name">
+          </label>
+          <label>मोबाईल नंबर
+            <input id="customerPhone" type="tel" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+          </label>
+          <label class="full">पूर्ण पत्ता
+            <textarea id="customerAddress" rows="3" required maxlength="300" autocomplete="street-address"></textarea>
+          </label>
+        </div>
+
+        <div class="checkout-panel" style="margin:18px 0 0;padding:16px">
+          <h2>3. Dummy Payment</h2>
+          <p class="demo-note">ही फक्त कॉलेज प्रोजेक्टसाठी Demo Payment प्रक्रिया आहे. कोणतेही खरे पैसे घेतले जाणार नाहीत. Pay Demo Now केल्यावर Payment Status “Demo Successful” म्हणून Order Sheet मध्ये सेव्ह करण्याचा प्रयत्न केला जाईल.</p>
+          <button id="payButton" class="primary-btn" type="submit">Pay Demo Now</button>
+        </div>
+      </form>
+      <p id="statusMessage" class="status-msg" role="status"></p>
+    </section>
+    <p style="text-align:center"><a href="products.html">← आणखी Products निवडा</a></p>
+  </main>
+
+  <footer>
+    <p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
+  </footer>
+
+  <script>
+    const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbyANBImuuInOXFvJVYoJt1hGm6pr6VzXXn9cGuCG_yO2jiBgyV7omPbhIVSrlLDxfUo4w/exec";
+    const CART_KEY = "aplaShetkariCart";
+    const cartItemsEl = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+    const statusEl = document.getElementById("statusMessage");
+    const payButton = document.getElementById("payButton");
+    let cart = readCart();
+
+    function readCart() {
+      try {
+        const items = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(items) ? items : [];
+      } catch { return []; }
+    }
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      renderCart();
+    }
+    function totalAmount() {
+      return cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+    }
+    function renderCart() {
+      cartItemsEl.replaceChildren();
+      if (!cart.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-cart";
+        empty.textContent = "तुमची Cart रिकामी आहे. आधी Products Page वरून उत्पादने Add करा.";
+        cartItemsEl.appendChild(empty);
+        totalEl.textContent = "₹0";
+        payButton.disabled = true;
+        return;
+      }
+      payButton.disabled = false;
+      cart.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        const details = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+        const price = document.createElement("div");
+        price.textContent = "₹" + Number(item.price) + " × " + item.quantity;
+        details.append(title, price);
+
+        const controls = document.createElement("div");
+        controls.className = "qty-controls";
+        const minus = document.createElement("button");
+        minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", "Quantity कमी करा");
+        minus.addEventListener("click", () => {
+          item.quantity -= 1;
+          if (item.quantity <= 0) cart.splice(index, 1);
+          saveCart();
+        });
+        const qty = document.createElement("strong");
+        qty.textContent = item.quantity;
+        const plus = document.createElement("button");
+        plus.type = "button"; plus.textContent = "+";
+        plus.addEventListener("click", () => { item.quantity += 1; saveCart(); });
+        controls.append(minus, qty, plus);
+
+        const remove = document.createElement("button");
+        remove.type = "button"; remove.className = "remove-btn"; remove.textContent = "Remove";
+        remove.addEventListener("click", () => { cart.splice(index, 1); saveCart(); });
+        row.append(details, controls, remove);
+        cartItemsEl.appendChild(row);
+      });
+      totalEl.textContent = "₹" + totalAmount().toFixed(2);
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      if (!cart.length) {
+        statusEl.textContent = "Cart रिकामी आहे.";
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      if (!/^[0-9]{10}$/.test(phone)) {
+        statusEl.textContent = "कृपया योग्य 10 अंकी मोबाईल नंबर टाका.";
+        return;
+      }
+      const order = {
+        name,
+        phone,
+        address,
+        products: cart.map(item => ({
+          name: item.name,
+          price: Number(item.price),
+          quantity: Number(item.quantity)
+        })),
+        totalAmount: Number(totalAmount().toFixed(2)),
+        paymentMode: "Dummy Payment",
+        paymentStatus: "Demo Successful"
+      };
+
+      payButton.disabled = true;
+      payButton.textContent = "Order सेव्ह होत आहे...";
+      statusEl.textContent = "Demo Payment प्रक्रिया पूर्ण. Order Google Sheet मध्ये पाठवत आहोत...";
+
+      try {
+        const response = await fetch(ORDER_API_URL, {
+          method: "POST",
+          body: JSON.stringify(order)
+        });
+        const result = await response.text();
+        if (!response.ok || result.toLowerCase().includes("error")) {
+          throw new Error(result || "Server error");
+        }
+        localStorage.removeItem(CART_KEY);
+        cart = [];
+        renderCart();
+        statusEl.textContent = "✅ तुमची Demo Payment आणि Order Request पाठवली आहे!\nOrder Sheet मध्ये नोंद तपासा. Order Response: " + result;
+        payButton.textContent = "Order Submitted";
+      } catch (error) {
+        console.error("Order submit error:", error);
+        statusEl.textContent = "Order Request पूर्ण झाली आहे की नाही हे Browser कडून निश्चित करता आले नाही.\nकृपया OrganicFarmOrders Sheet तपासा. Row दिसत नसेल तर पुन्हा Pay क्लिक करण्याआधी मला कळवा.";
+        payButton.disabled = false;
+        payButton.textContent = "पुन्हा प्रयत्न करण्याआधी Sheet तपासा";
+      }
+    });
+    renderCart();
+  </script>
+</body>
+</html>
