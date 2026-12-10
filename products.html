@@ -1,388 +1,184 @@
-
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>शेती उत्पादने | आपला शेतकरी</title>
-    <meta name="description" content="आपला शेतकरी येथे उपलब्ध भाजीपाला आणि शेती उत्पादनांचे दर व उपलब्धता पहा.">
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        .products-header {
-            background: #15552f;
-            color: white;
-            padding: 48px 6% 42px;
-            text-align: center;
-        }
-
-        .products-header h1 {
-            font-size: clamp(28px, 4vw, 42px);
-            margin-bottom: 10px;
-        }
-
-        .products-header p {
-            color: #e3efe4;
-            max-width: 650px;
-            margin: auto;
-        }
-
-        .products-toolbar {
-            width: 86%;
-            max-width: 1250px;
-            margin: 30px auto 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .products-toolbar h2 {
-            color: #15552f;
-            font-size: 24px;
-        }
-
-        .products-toolbar input {
-            width: min(100%, 320px);
-            padding: 12px 15px;
-            border: 1px solid #d7e2d5;
-            border-radius: 9px;
-            background: white;
-        }
-
-        .products-status {
-            width: 86%;
-            max-width: 1250px;
-            margin: 20px auto 0;
-            color: #667568;
-            text-align: center;
-        }
-
-        .products .card {
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 0;
-        }
-
-        .product-image-wrap {
-            position: relative;
-            background: #eaf5e9;
-        }
-
-        .product-image-wrap img {
-            display: block;
-            width: 100%;
-            height: 225px;
-            object-fit: cover;
-        }
-
-        .product-info {
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            padding: 0 18px 18px;
-        }
-
-        .product-info h3 {
-            padding: 16px 0 5px;
-            margin: 0;
-        }
-
-        .product-info .price {
-            color: #15552f;
-            font-size: 21px;
-            font-weight: 700;
-            padding: 4px 0 10px;
-        }
-
-        .product-info .availability {
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .availability.available {
-            color: #237a45;
-        }
-
-        .availability.unavailable {
-            color: #b42318;
-        }
-
-        .product-info .order-btn {
-            display: block;
-            margin-top: auto;
-            padding: 12px 10px;
-            text-align: center;
-            background: #237a45;
-            color: white;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .product-info .order-btn:hover {
-            background: #15552f;
-        }
-
-        .product-info .order-btn.not-available {
-            background: #8b928c;
-            pointer-events: none;
-            cursor: not-allowed;
-        }
-
-        .product-message {
-            width: 86%;
-            max-width: 700px;
-            margin: 30px auto;
-            padding: 22px;
-            border-radius: 12px;
-            background: white;
-            text-align: center;
-            color: #667568;
-        }
-
-        .products-footer-link {
-            text-align: center;
-            padding: 10px 20px 45px;
-        }
-
-        @media (max-width: 600px) {
-            .products-toolbar {
-                width: 90%;
-                align-items: stretch;
-            }
-
-            .products-toolbar input {
-                width: 100%;
-            }
-
-            .products-status {
-                width: 90%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>शेती उत्पादने | आपला शेतकरी</title>
+  <meta name="description" content="आपला शेतकरी येथे उपलब्ध भाजीपाला आणि शेती उत्पादनांचे दर व उपलब्धता पहा.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .products-header{background:#15552f;color:#fff;padding:42px 6%;text-align:center}
+    .products-header h1{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
+    .products-header p{color:#e3efe4;max-width:650px;margin:auto}
+    .products-toolbar{width:86%;max-width:1250px;margin:30px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+    .products-toolbar h2{color:#15552f;font-size:24px}
+    .products-toolbar input{width:min(100%,320px);padding:12px 15px;border:1px solid #d7e2d5;border-radius:9px;background:#fff}
+    .products-status{width:86%;max-width:1250px;margin:20px auto 0;color:#667568;text-align:center}
+    .products .card{display:flex;flex-direction:column;padding-bottom:0}
+    .product-image-wrap{position:relative;background:#eaf5e9}
+    .product-image-wrap img{display:block;width:100%;height:225px;object-fit:cover}
+    .product-info{display:flex;flex-direction:column;flex:1;padding:0 18px 18px}
+    .product-info h3{padding:16px 0 5px;margin:0}
+    .product-info .price{color:#15552f;font-size:21px;font-weight:700;padding:4px 0 10px}
+    .product-info .availability{font-size:13px;font-weight:700;margin-bottom:14px}
+    .availability.available{color:#237a45}.availability.unavailable{color:#b42318}
+    .cart-btn{display:block;width:100%;margin-top:auto;padding:12px 10px;text-align:center;background:#237a45;color:#fff;border:0;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer}
+    .cart-btn:hover{background:#15552f}.cart-btn:disabled{background:#8b928c;cursor:not-allowed}
+    .cart-top-link{display:inline-block;background:#fff;color:#15552f;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:18px}
+    .product-message{width:86%;max-width:700px;margin:30px auto;padding:22px;border-radius:12px;background:#fff;text-align:center;color:#667568}
+    .products-footer-link{text-align:center;padding:10px 20px 45px}
+    @media(max-width:600px){.products-toolbar{width:90%;align-items:stretch}.products-toolbar input{width:100%}.products-status{width:90%}}
+  </style>
 </head>
-
 <body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">🌾 आपला शेतकरी</a>
+    <ul class="nav-links">
+      <li><a href="index.html">मुख्यपृष्ठ</a></li>
+      <li><a href="products.html">भाजीपाला</a></li>
+      <li><a href="index.html#about">आमच्याबद्दल</a></li>
+      <li><a href="index.html#contact">संपर्क</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+  </nav>
 
-    <nav class="navbar">
-        <a href="index.html" class="logo">🌾 आपला शेतकरी</a>
+  <header class="products-header">
+    <h1>🌱 आमची शेती उत्पादने</h1>
+    <p>उपलब्ध उत्पादनांचे दर आणि साठा पहा. आवडलेली उत्पादने Cart मध्ये जोडा आणि Checkout करा.</p>
+    <a class="cart-top-link" href="checkout.html">🛒 Cart / Checkout (<span id="cartCount">0</span>)</a>
+  </header>
 
-        <ul class="nav-links">
-            <li><a href="index.html">मुख्यपृष्ठ</a></li>
-            <li><a href="products.html">भाजीपाला</a></li>
-            <li><a href="index.html#about">आमच्याबद्दल</a></li>
-            <li><a href="index.html#contact">संपर्क</a></li>
-            <li><a href="feedback.html">Feedback</a></li>
-        </ul>
-    </nav>
+  <div class="products-toolbar">
+    <h2>उपलब्ध उत्पादने</h2>
+    <input type="search" id="productSearch" placeholder="उत्पादन शोधा..." aria-label="उत्पादन शोधा">
+  </div>
+  <p id="productsStatus" class="products-status" role="status">उत्पादने लोड होत आहेत...</p>
+  <section class="products" id="productsContainer"></section>
+  <div class="products-footer-link"><a href="index.html" class="btn">← मुख्यपृष्ठावर जा</a></div>
+  <footer>
+    <p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
+    <p>शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!</p>
+  </footer>
 
-    <header class="products-header">
-        <h1>🌱 आमची शेती उत्पादने</h1>
-        <p>
-            उपलब्ध उत्पादनांचे दर आणि साठा पहा.
-            आपल्या आवडीचे उत्पादन WhatsApp वरून ऑर्डर करा.
-        </p>
-    </header>
+  <script>
+    const PRODUCT_API_URL = "https://script.google.com/macros/s/AKfycbwXgKn5ybby9qqj996vsCceM7v2I93gQHw8ga3Ev3BRIpGG3f44NWxtfYZWP_l32BlS/exec";
+    const CART_KEY = "aplaShetkariCart";
+    const container = document.getElementById("productsContainer");
+    const statusMessage = document.getElementById("productsStatus");
+    const searchInput = document.getElementById("productSearch");
+    let allProducts = [];
 
-    <div class="products-toolbar">
-        <h2>उपलब्ध उत्पादने</h2>
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      updateCartCount();
+    }
+    function updateCartCount() {
+      const count = getCart().reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+      document.getElementById("cartCount").textContent = count;
+    }
+    function addToCart(product) {
+      const cart = getCart();
+      const name = String(product.Name || "शेती उत्पादन");
+      const price = Number(product.Price);
+      if (!Number.isFinite(price) || price < 0) {
+        alert("या उत्पादनाचा दर योग्य नाही. कृपया Admin कडून तपासून घ्या.");
+        return;
+      }
+      const existing = cart.find(item => item.name === name);
+      if (existing) existing.quantity += 1;
+      else cart.push({ name, price, image: String(product.Image || ""), quantity: 1 });
+      saveCart(cart);
+      alert(name + " Cart मध्ये जोडले आहे.");
+    }
+    function makeElement(tag, className, text) {
+      const el = document.createElement(tag);
+      el.className = className;
+      el.textContent = text;
+      return el;
+    }
+    function renderProducts(searchText = "") {
+      container.replaceChildren();
+      const query = searchText.trim().toLocaleLowerCase("mr");
+      const filtered = allProducts.filter(product =>
+        String(product.Name || "").toLocaleLowerCase("mr").includes(query)
+      );
+      if (!filtered.length) {
+        statusMessage.textContent = allProducts.length
+          ? "या नावाचे कोणतेही उत्पादन सापडले नाही."
+          : "सध्या कोणतीही उत्पादने उपलब्ध नाहीत.";
+        return;
+      }
+      statusMessage.textContent = "एकूण " + filtered.length + " उत्पादने दाखवली आहेत.";
+      filtered.forEach(product => {
+        const name = String(product.Name || "शेती उत्पादन");
+        const price = String(product.Price ?? "दर उपलब्ध नाही");
+        const imageUrl = String(product.Image || "").trim();
+        const available = String(product.Status || "").trim().toLowerCase() === "available";
 
-        <input
-            type="search"
-            id="productSearch"
-            placeholder="उत्पादन शोधा..."
-            aria-label="उत्पादन शोधा"
-        >
-    </div>
-
-    <p id="productsStatus" class="products-status" role="status">
-        उत्पादने लोड होत आहेत...
-    </p>
-
-    <section class="products" id="productsContainer"></section>
-
-    <div class="products-footer-link">
-        <a href="index.html" class="btn">← मुख्यपृष्ठावर जा</a>
-    </div>
-
-    <footer>
-        <p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
-        <p>शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!</p>
-    </footer>
-
-    <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbwXgKn5ybby9qqj996vsCceM7v2I93gQHw8ga3Ev3BRIpGG3f44NWxtfYZWP_l32BlS/exec";
-
-        const container = document.getElementById("productsContainer");
-        const statusMessage = document.getElementById("productsStatus");
-        const searchInput = document.getElementById("productSearch");
-
-        let allProducts = [];
-
-        function makeElement(tag, className, text) {
-            const element = document.createElement(tag);
-            element.className = className;
-            element.textContent = text;
-            return element;
+        const card = document.createElement("article");
+        card.className = "card";
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "product-image-wrap";
+        const img = document.createElement("img");
+        img.alt = name;
+        img.loading = "lazy";
+        if (imageUrl) {
+          try {
+            const parsed = new URL(imageUrl);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") img.src = parsed.href;
+          } catch {}
         }
+        img.addEventListener("error", () => { img.removeAttribute("src"); img.alt = name + " - फोटो उपलब्ध नाही"; });
+        imageWrap.appendChild(img);
 
-        function renderProducts(searchText = "") {
-            container.replaceChildren();
+        const info = document.createElement("div");
+        info.className = "product-info";
+        info.appendChild(makeElement("h3", "", name));
+        info.appendChild(makeElement("p", "price",
+          price === "दर उपलब्ध नाही" ? price : "₹" + price + " / kg"));
+        info.appendChild(makeElement("p",
+          "availability " + (available ? "available" : "unavailable"),
+          available ? "✓ उपलब्ध आहे" : "✕ सध्या उपलब्ध नाही"));
 
-            const query = searchText.trim().toLocaleLowerCase("mr");
-
-            const filtered = allProducts.filter(product => {
-                const name = String(product.Name || "").toLocaleLowerCase("mr");
-                return name.includes(query);
-            });
-
-            if (filtered.length === 0) {
-                statusMessage.textContent = allProducts.length
-                    ? "या नावाचे कोणतेही उत्पादन सापडले नाही."
-                    : "सध्या कोणतीही उत्पादने उपलब्ध नाहीत.";
-                return;
-            }
-
-            statusMessage.textContent =
-                "एकूण " + filtered.length + " उत्पादने दाखवली आहेत.";
-
-            filtered.forEach(product => {
-                const name = String(product.Name || "शेती उत्पादन");
-                const price = String(product.Price ?? "दर उपलब्ध नाही");
-                const imageUrl = String(product.Image || "").trim();
-
-                const available =
-                    String(product.Status || "").trim().toLowerCase()
-                    === "available";
-
-                const card = document.createElement("article");
-                card.className = "card";
-
-                const imageWrap = document.createElement("div");
-                imageWrap.className = "product-image-wrap";
-
-                const img = document.createElement("img");
-                img.alt = name;
-                img.loading = "lazy";
-
-                if (imageUrl) {
-                    try {
-                        const parsedUrl = new URL(imageUrl);
-
-                        if (parsedUrl.protocol === "https:" ||
-                            parsedUrl.protocol === "http:") {
-                            img.src = parsedUrl.href;
-                        } else {
-                            img.alt = name + " (फोटो उपलब्ध नाही)";
-                        }
-                    } catch {
-                        img.alt = name + " (फोटो उपलब्ध नाही)";
-                    }
-                }
-
-                img.addEventListener("error", () => {
-                    img.removeAttribute("src");
-                    img.alt = name + " - फोटो उपलब्ध नाही";
-                });
-
-                imageWrap.appendChild(img);
-
-                const info = document.createElement("div");
-                info.className = "product-info";
-
-                info.appendChild(makeElement("h3", "", name));
-
-                const priceElement = makeElement(
-                    "p",
-                    "price",
-                    price === "दर उपलब्ध नाही"
-                        ? price
-                        : "₹" + price + " / kg"
-                );
-                info.appendChild(priceElement);
-
-                const availability = makeElement(
-                    "p",
-                    "availability " + (available ? "available" : "unavailable"),
-                    available ? "✓ उपलब्ध आहे" : "✕ सध्या उपलब्ध नाही"
-                );
-                info.appendChild(availability);
-
-                const orderLink = document.createElement("a");
-                orderLink.className = "order-btn";
-
-                if (available) {
-                    orderLink.href =
-                        "https://wa.me/919309295969?text=" +
-                        encodeURIComponent(
-                            "नमस्कार, मला " + name +
-                            " ऑर्डर करायची आहे. कृपया उपलब्धता आणि दर निश्चित करा."
-                        );
-
-                    orderLink.target = "_blank";
-                    orderLink.rel = "noopener noreferrer";
-                    orderLink.textContent = "WhatsApp वर ऑर्डर करा";
-                } else {
-                    orderLink.classList.add("not-available");
-                    orderLink.textContent = "सध्या उपलब्ध नाही";
-                    orderLink.setAttribute("aria-disabled", "true");
-                    orderLink.removeAttribute("href");
-                }
-
-                info.appendChild(orderLink);
-                card.append(imageWrap, info);
-                container.appendChild(card);
-            });
-        }
-
-        async function loadProducts() {
-            statusMessage.textContent = "उत्पादने लोड होत आहेत...";
-
-            try {
-                const response = await fetch(API_URL);
-
-                if (!response.ok) {
-                    throw new Error("Server response: " + response.status);
-                }
-
-                const products = await response.json();
-
-                if (!Array.isArray(products)) {
-                    throw new Error("Products data योग्य स्वरूपात नाही.");
-                }
-
-                allProducts = products.slice().reverse();
-
-                renderProducts(searchInput.value);
-            } catch (error) {
-                console.error("Products load error:", error);
-                container.replaceChildren();
-                statusMessage.textContent =
-                    "उत्पादने लोड झाली नाहीत. इंटरनेट आणि Google Sheets connection तपासून पुन्हा प्रयत्न करा.";
-
-                const retryButton = makeElement("button", "btn", "पुन्हा प्रयत्न करा");
-                retryButton.type = "button";
-                retryButton.addEventListener("click", loadProducts);
-
-                const message = document.createElement("div");
-                message.className = "product-message";
-                message.appendChild(retryButton);
-                container.appendChild(message);
-            }
-        }
-
-        searchInput.addEventListener("input", () => {
-            renderProducts(searchInput.value);
-        });
-
-        loadProducts();
-    </script>
-
+        const button = makeElement("button", "cart-btn",
+          available ? "🛒 Add to Cart" : "सध्या उपलब्ध नाही");
+        button.type = "button";
+        button.disabled = !available;
+        button.addEventListener("click", () => addToCart(product));
+        info.appendChild(button);
+        card.append(imageWrap, info);
+        container.appendChild(card);
+      });
+    }
+    async function loadProducts() {
+      statusMessage.textContent = "उत्पादने लोड होत आहेत...";
+      try {
+        const response = await fetch(PRODUCT_API_URL);
+        if (!response.ok) throw new Error("Server response: " + response.status);
+        const products = await response.json();
+        if (!Array.isArray(products)) throw new Error("Products data योग्य स्वरूपात नाही.");
+        allProducts = products.slice().reverse();
+        renderProducts(searchInput.value);
+      } catch (error) {
+        console.error("Products load error:", error);
+        container.replaceChildren();
+        statusMessage.textContent = "उत्पादने लोड झाली नाहीत. इंटरनेट आणि Google Sheets connection तपासा.";
+        const retry = makeElement("button", "btn", "पुन्हा प्रयत्न करा");
+        retry.type = "button";
+        retry.addEventListener("click", loadProducts);
+        const message = document.createElement("div");
+        message.className = "product-message";
+        message.appendChild(retry);
+        container.appendChild(message);
+      }
+    }
+    searchInput.addEventListener("input", () => renderProducts(searchInput.value));
+    updateCartCount();
+    loadProducts();
+  </script>
 </body>
 </html>
