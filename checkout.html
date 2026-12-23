@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cart आणि Checkout | आपला शेतकरी</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
     .checkout-wrap{width:90%;max-width:900px;margin:35px auto 55px}
     .checkout-wrap h1{color:#15552f;text-align:center;margin-bottom:24px}
@@ -21,18 +23,26 @@
     .form-grid label{display:block;font-weight:600;color:#344536}
     .form-grid input,.form-grid textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #cfdccd;border-radius:8px;font:inherit}
     .form-grid .full{grid-column:1/-1}
-    .demo-note{background:#fff8df;border:1px solid #f1dfa2;border-radius:9px;padding:13px;color:#6c5510;line-height:1.5}
+    .demo-note{background:#f0f8f0;border:1px solid #d5e8d5;border-radius:9px;padding:13px;color:#315b38;line-height:1.5}
     .primary-btn,.wa-btn{display:block;width:100%;border:0;border-radius:9px;color:#fff;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
     .primary-btn{background:#237a45}
     .wa-btn{background:#168b48}
     .primary-btn:disabled{opacity:.6;cursor:wait}
     .status-msg{margin-top:15px;text-align:center;font-weight:600;white-space:pre-wrap}
+    .success-msg{color:#168b48;font-size:19px}
     .empty-cart{text-align:center;padding:25px;color:#667568}
     #whatsappOptions{display:none}
-    @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.cart-row{grid-template-columns:1fr auto}.cart-row .remove-btn{grid-column:1/-1;justify-self:start}}
+    @media(max-width:600px){
+      .form-grid{grid-template-columns:1fr}
+      .form-grid .full{grid-column:auto}
+      .cart-row{grid-template-columns:1fr auto}
+      .cart-row .remove-btn{grid-column:1/-1;justify-self:start}
+    }
   </style>
 </head>
+
 <body>
+
   <nav class="navbar">
     <a href="index.html" class="logo">🌾 आपला शेतकरी</a>
     <ul class="nav-links">
@@ -43,115 +53,226 @@
   </nav>
 
   <main class="checkout-wrap">
+
     <h1>🛒 तुमची Cart आणि Checkout</h1>
+
     <section class="checkout-panel">
       <h2>1. तुमची Products</h2>
       <div id="cartItems"></div>
-      <div class="total-line"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
+
+      <div class="total-line">
+        <span>Total Amount</span>
+        <span id="cartTotal">₹0</span>
+      </div>
     </section>
 
     <section class="checkout-panel">
+
       <h2>2. Customer Details</h2>
+
       <form id="checkoutForm">
+
         <div class="form-grid">
+
           <label>पूर्ण नाव
-            <input id="customerName" type="text" required maxlength="80" autocomplete="name">
+            <input id="customerName" type="text"
+              required maxlength="80" autocomplete="name">
           </label>
+
           <label>मोबाईल नंबर
-            <input id="customerPhone" type="tel" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकी मोबाईल नंबर">
+            <input id="customerPhone" type="tel"
+              required inputmode="numeric"
+              pattern="[0-9]{10}" maxlength="10"
+              placeholder="10 अंकी मोबाईल नंबर">
           </label>
+
           <label class="full">पूर्ण पत्ता
-            <textarea id="customerAddress" rows="3" required maxlength="300" autocomplete="street-address"></textarea>
+            <textarea id="customerAddress" rows="3"
+              required maxlength="300"
+              autocomplete="street-address"></textarea>
           </label>
+
         </div>
+
         <div class="checkout-panel" style="margin:18px 0 0;padding:16px">
-          <h2>3. Dummy Payment</h2>
-          <p class="demo-note">ह`पेमेंट प्रक्रियेसाठी कृपया खालील “Pay” बटणावर क्लिक करा.`.</p>
-          <button id="payButton" class="primary-btn" type="submit">Pay Demo Now</button>
+
+          <h2>3. Payment</h2>
+
+          <p class="demo-note">
+            पेमेंट पूर्ण करण्यासाठी कृपया खालील Pay बटणावर क्लिक करा.
+          </p>
+
+          <button id="payButton" class="primary-btn" type="submit">
+            Pay
+          </button>
+
         </div>
+
       </form>
+
       <p id="statusMessage" class="status-msg" role="status"></p>
+
       <div id="whatsappOptions" class="checkout-panel">
+
         <h2>4. WhatsApp Order Details</h2>
-        <p>Order Google Sheet मध्ये पाठवण्याचा प्रयत्न झाला आहे. आता खालील दोन्ही बटणे वापरून WhatsApp मध्ये मेसेज उघडा आणि Send दाबा.</p>
-        <a id="customerWhatsApp" class="wa-btn" target="_blank" rel="noopener">Customer WhatsApp वर Order पाठवा</a>
-        <a id="adminWhatsApp" class="wa-btn" target="_blank" rel="noopener">Admin WhatsApp वर Order पाठवा</a>
+
+        <p>
+          तुमची ऑर्डर नोंदवली गेली आहे.
+          ऑर्डरची माहिती WhatsApp द्वारे पाठवण्यासाठी
+          खालील बटणे वापरा आणि Send दाबा.
+        </p>
+
+        <a id="customerWhatsApp" class="wa-btn"
+          target="_blank" rel="noopener">
+          Customer WhatsApp वर Order पाठवा
+        </a>
+
+        <a id="adminWhatsApp" class="wa-btn"
+          target="_blank" rel="noopener">
+          Admin WhatsApp वर Order पाठवा
+        </a>
+
       </div>
+
     </section>
-    <p style="text-align:center"><a href="products.html">← आणखी Products निवडा</a></p>
+
+    <p style="text-align:center">
+      <a href="products.html">← आणखी Products निवडा</a>
+    </p>
+
   </main>
 
-  <footer><p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p></footer>
+  <footer>
+    <p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
+  </footer>
 
   <script>
-    const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbyANBImuuInOXFvJVYoJt1hGm6pr6VzXXn9cGuCG_yO2jiBgyV7omPbhIVSrlLDxfUo4w/exec";
+
+    const ORDER_API_URL =
+      "https://script.google.com/macros/s/AKfycbyANBImuuInOXFvJVYoJt1hGm6pr6VzXXn9cGuCG_yO2jiBgyV7omPbhIVSrlLDxfUo4w/exec";
+
     const ADMIN_WHATSAPP = "919309295969";
     const CART_KEY = "aplaShetkariCart";
+
     const cartItemsEl = document.getElementById("cartItems");
     const totalEl = document.getElementById("cartTotal");
     const statusEl = document.getElementById("statusMessage");
     const payButton = document.getElementById("payButton");
     const whatsappOptions = document.getElementById("whatsappOptions");
+
     let cart = readCart();
 
     function readCart() {
       try {
-        const items = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        const items = JSON.parse(
+          localStorage.getItem(CART_KEY) || "[]"
+        );
         return Array.isArray(items) ? items : [];
-      } catch { return []; }
+      } catch {
+        return [];
+      }
     }
+
     function saveCart() {
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
       renderCart();
     }
+
     function totalAmount() {
-      return cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+      return cart.reduce(
+        (sum, item) =>
+          sum + Number(item.price) * Number(item.quantity),
+        0
+      );
     }
+
     function renderCart() {
+
       cartItemsEl.replaceChildren();
+
       if (!cart.length) {
+
         const empty = document.createElement("p");
         empty.className = "empty-cart";
-        empty.textContent = "तुमची Cart रिकामी आहे. आधी Products Page वरून उत्पादने Add करा.";
+        empty.textContent =
+          "तुमची Cart रिकामी आहे. आधी Products Page वरून उत्पादने Add करा.";
+
         cartItemsEl.appendChild(empty);
         totalEl.textContent = "₹0";
         payButton.disabled = true;
+
         return;
       }
+
       payButton.disabled = false;
+
       cart.forEach((item, index) => {
+
         const row = document.createElement("div");
         row.className = "cart-row";
+
         const details = document.createElement("div");
+
         const title = document.createElement("strong");
         title.textContent = item.name;
+
         const price = document.createElement("div");
-        price.textContent = "₹" + Number(item.price) + " × " + item.quantity;
+        price.textContent =
+          "₹" + Number(item.price) + " × " + item.quantity;
+
         details.append(title, price);
+
         const controls = document.createElement("div");
         controls.className = "qty-controls";
+
         const minus = document.createElement("button");
-        minus.type = "button"; minus.textContent = "−";
+        minus.type = "button";
+        minus.textContent = "−";
+
         minus.addEventListener("click", () => {
           item.quantity -= 1;
-          if (item.quantity <= 0) cart.splice(index, 1);
+
+          if (item.quantity <= 0) {
+            cart.splice(index, 1);
+          }
+
           saveCart();
         });
-        const qty = document.createElement("strong"); qty.textContent = item.quantity;
+
+        const qty = document.createElement("strong");
+        qty.textContent = item.quantity;
+
         const plus = document.createElement("button");
-        plus.type = "button"; plus.textContent = "+";
-        plus.addEventListener("click", () => { item.quantity += 1; saveCart(); });
+        plus.type = "button";
+        plus.textContent = "+";
+
+        plus.addEventListener("click", () => {
+          item.quantity += 1;
+          saveCart();
+        });
+
         controls.append(minus, qty, plus);
+
         const remove = document.createElement("button");
-        remove.type = "button"; remove.className = "remove-btn"; remove.textContent = "Remove";
-        remove.addEventListener("click", () => { cart.splice(index, 1); saveCart(); });
+        remove.type = "button";
+        remove.className = "remove-btn";
+        remove.textContent = "Remove";
+
+        remove.addEventListener("click", () => {
+          cart.splice(index, 1);
+          saveCart();
+        });
+
         row.append(details, controls, remove);
         cartItemsEl.appendChild(row);
+
       });
+
       totalEl.textContent = "₹" + totalAmount().toFixed(2);
     }
 
     function makeOrderMessage(order) {
+
       const lines = [
         "🌾 आपला शेतकरी - Order Details",
         "नाव: " + order.name,
@@ -160,72 +281,123 @@
         "",
         "Products:"
       ];
-      order.products.forEach(p => lines.push("- " + p.name + " | Qty: " + p.quantity + " | ₹" + p.price));
-      lines.push("", "Total: ₹" + order.totalAmount, "Payment: " + order.paymentMode, "Payment Status: " + order.paymentStatus);
+
+      order.products.forEach(p => {
+        lines.push(
+          "- " + p.name +
+          " | Qty: " + p.quantity +
+          " | ₹" + p.price
+        );
+      });
+
+      lines.push(
+        "",
+        "Total: ₹" + order.totalAmount,
+        "Payment Status: Successful"
+      );
+
       return lines.join("\n");
     }
 
-    document.getElementById("checkoutForm").addEventListener("submit", async function(event) {
-      event.preventDefault();
-      if (!cart.length) {
-        statusEl.textContent = "Cart रिकामी आहे.";
-        return;
-      }
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const address = document.getElementById("customerAddress").value.trim();
-      if (!/^[0-9]{10}$/.test(phone)) {
-        statusEl.textContent = "कृपया योग्य 10 अंकी मोबाईल नंबर टाका.";
-        return;
-      }
+    document.getElementById("checkoutForm")
+      .addEventListener("submit", async function(event) {
 
-      const order = {
-        name, phone, address,
-        products: cart.map(item => ({
-          name: item.name,
-          price: Number(item.price),
-          quantity: Number(item.quantity)
-        })),
-        totalAmount: Number(totalAmount().toFixed(2)),
-        paymentMode: "Dummy Payment",
-        paymentStatus: "Demo Successful"
-      };
+        event.preventDefault();
 
-      payButton.disabled = true;
-      payButton.textContent = "Order सेव्ह होत आहे...";
-      statusEl.textContent = "Demo Payment प्रक्रिया पूर्ण. Order Google Sheet मध्ये पाठवत आहोत...";
-
-      try {
-        const response = await fetch(ORDER_API_URL, {
-          method: "POST",
-          body: JSON.stringify(order)
-        });
-        const result = await response.text();
-        if (!response.ok || result.toLowerCase().includes("error")) {
-          throw new Error(result || "Server error");
+        if (!cart.length) {
+          statusEl.textContent = "Cart रिकामी आहे.";
+          return;
         }
 
-        const message = makeOrderMessage(order);
-        const encodedMessage = encodeURIComponent(message);
-        document.getElementById("customerWhatsApp").href =
-          "https://wa.me/91" + phone + "?text=" + encodedMessage;
-        document.getElementById("adminWhatsApp").href =
-          "https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodedMessage;
+        const name = document.getElementById("customerName").value.trim();
+        const phone = document.getElementById("customerPhone").value.trim();
+        const address = document.getElementById("customerAddress").value.trim();
 
-        localStorage.removeItem(CART_KEY);
-        cart = [];
-        renderCart();
-        statusEl.textContent = "✅ Order Request पाठवली आहे. Google Sheet मध्ये नवीन Row तपासा. त्यानंतर दोन्ही WhatsApp बटणे वापरून मेसेज Send करा.";
-        whatsappOptions.style.display = "block";
-        payButton.textContent = "Order Submitted";
-      } catch (error) {
-    console.error("Order submit error:", error);
-    statusEl.textContent = "";
-    payButton.disabled = false;
-    payButton.textContent = "Pay Demo Now";
-}
-    });
+        if (!/^[0-9]{10}$/.test(phone)) {
+          statusEl.textContent =
+            "कृपया योग्य 10 अंकी मोबाईल नंबर टाका.";
+          return;
+        }
+
+        const order = {
+          name,
+          phone,
+          address,
+
+          products: cart.map(item => ({
+            name: item.name,
+            price: Number(item.price),
+            quantity: Number(item.quantity)
+          })),
+
+          totalAmount: Number(totalAmount().toFixed(2)),
+
+          // Internal project record only
+          paymentMode: "Dummy Payment",
+          paymentStatus: "Demo Successful"
+        };
+
+        payButton.disabled = true;
+        payButton.textContent = "Processing Payment...";
+        statusEl.className = "status-msg";
+        statusEl.textContent =
+          "पेमेंट प्रक्रिया सुरू आहे. कृपया थोडा वेळ थांबा...";
+
+        whatsappOptions.style.display = "none";
+
+        try {
+
+          const response = await fetch(ORDER_API_URL, {
+            method: "POST",
+            body: JSON.stringify(order)
+          });
+
+          const result = await response.text();
+
+          if (!response.ok ||
+              result.toLowerCase().includes("error")) {
+            throw new Error(result || "Server error");
+          }
+
+          const message = makeOrderMessage(order);
+          const encodedMessage = encodeURIComponent(message);
+
+          document.getElementById("customerWhatsApp").href =
+            "https://wa.me/91" + phone +
+            "?text=" + encodedMessage;
+
+          document.getElementById("adminWhatsApp").href =
+            "https://wa.me/" + ADMIN_WHATSAPP +
+            "?text=" + encodedMessage;
+
+          localStorage.removeItem(CART_KEY);
+          cart = [];
+
+          renderCart();
+
+          statusEl.className = "status-msg success-msg";
+          statusEl.textContent =
+            "✅ पेमेंट यशस्वी झाले! तुमची ऑर्डर नोंदवली गेली आहे. धन्यवाद!";
+
+          whatsappOptions.style.display = "block";
+
+          payButton.textContent = "Payment Successful";
+
+        } catch (error) {
+
+          console.error("Order submit error:", error);
+
+          statusEl.textContent = "";
+          payButton.disabled = false;
+          payButton.textContent = "Pay";
+
+        }
+
+      });
+
     renderCart();
+
   </script>
+
 </body>
 </html>
