@@ -1,403 +1,664 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cart आणि Checkout | आपला शेतकरी</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .checkout-wrap{width:90%;max-width:900px;margin:35px auto 55px}
-    .checkout-wrap h1{color:#15552f;text-align:center;margin-bottom:24px}
-    .checkout-panel{background:#fff;border:1px solid #e0e9df;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(0,0,0,.05)}
-    .checkout-panel h2{color:#15552f;margin:0 0 16px;font-size:22px}
-    .cart-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf1ec}
-    .cart-row:last-child{border-bottom:0}
-    .qty-controls{display:flex;align-items:center;gap:8px}
-    .qty-controls button,.remove-btn{border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
-    .qty-controls button{background:#e7f2e7;color:#15552f;font-weight:700}
-    .remove-btn{background:#fff0ef;color:#a32222}
-    .total-line{display:flex;justify-content:space-between;font-size:20px;font-weight:700;color:#15552f;padding-top:14px}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .form-grid label{display:block;font-weight:600;color:#344536}
-    .form-grid input,.form-grid textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #cfdccd;border-radius:8px;font:inherit}
-    .form-grid .full{grid-column:1/-1}
-    .payment-note{background:#f0f8f0;border:1px solid #d5e8d5;border-radius:9px;padding:13px;color:#315b38;line-height:1.5}
-    .primary-btn,.wa-btn,.secondary-btn{display:block;width:100%;border:0;border-radius:9px;color:#fff;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
-    .primary-btn{background:#237a45}
-    .wa-btn{background:#168b48}
-    .secondary-btn{background:#315d8a}
-    .primary-btn:disabled{opacity:.6;cursor:wait}
-    .status-msg{margin-top:15px;text-align:center;font-weight:600;white-space:pre-wrap}
-    .success-msg{color:#168b48;font-size:19px}
-    .empty-cart{text-align:center;padding:25px;color:#667568}
-    #whatsappOptions,#receiptSection{display:none}
-    .receipt-paper{background:#fff;padding:22px;border:1px dashed #a9b9a8;border-radius:8px;color:#263529}
-    .receipt-paper h2,.receipt-paper h3{text-align:center;color:#15552f}
-    .receipt-paper table{width:100%;border-collapse:collapse;margin:15px 0}
-    .receipt-paper th,.receipt-paper td{border-bottom:1px solid #ddd;padding:9px 5px;text-align:left}
-    .receipt-paper .receipt-total{text-align:right;font-size:19px;font-weight:700;margin-top:15px}
-    .receipt-note{font-size:13px;color:#667568;text-align:center;margin-top:12px}
-    @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.cart-row{grid-template-columns:1fr auto}.cart-row .remove-btn{grid-column:1/-1;justify-self:start}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | आपला शेतकरी</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.checkout-wrap{width:90%;max-width:900px;margin:35px auto 55px}
+.checkout-wrap h1{color:#15552f;text-align:center;margin-bottom:24px}
+.checkout-panel{background:#fff;border:1px solid #e0e9df;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(0,0,0,.05)}
+.checkout-panel h2{color:#15552f;margin:0 0 16px;font-size:22px}
+.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf1ec}
+.cart-row:last-child{border-bottom:0}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-controls button,.remove-btn{border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+.qty-controls button{background:#e7f2e7;color:#15552f;font-weight:700}
+.remove-btn{background:#fff0ef;color:#a32222}
+.total-line{display:flex;justify-content:space-between;font-size:20px;font-weight:700;color:#15552f;padding-top:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid label{display:block;font-weight:600;color:#344536}
+.form-grid input,.form-grid textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #cfdccd;border-radius:8px;font:inherit}
+.form-grid .full{grid-column:1/-1}
+.payment-note{background:#f0f8f0;border:1px solid #d5e8d5;border-radius:9px;padding:13px;color:#315b38;line-height:1.7}
+.primary-btn,.wa-btn,.secondary-btn{display:block;width:100%;border:0;border-radius:9px;color:#fff;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+.primary-btn{background:#237a45}
+.wa-btn{background:#168b48}
+.secondary-btn{background:#315d8a}
+.primary-btn:disabled{opacity:.6;cursor:wait}
+.status-msg{margin-top:15px;text-align:center;font-weight:600;white-space:pre-wrap;line-height:1.7}
+.success-msg{color:#168b48;font-size:17px}
+.error-msg{color:#b42318}
+.empty-cart{text-align:center;padding:25px;color:#667568}
+#whatsappOptions,#receiptSection{display:none}
+.receipt-paper{background:#fff;padding:22px;border:1px dashed #a9b9a8;border-radius:8px;color:#263529}
+.receipt-paper h2,.receipt-paper h3{text-align:center;color:#15552f}
+.receipt-paper table{width:100%;border-collapse:collapse;margin:15px 0}
+.receipt-paper th,.receipt-paper td{border-bottom:1px solid #ddd;padding:9px 5px;text-align:left}
+.receipt-paper .receipt-total{text-align:right;font-size:19px;font-weight:700;margin-top:15px}
+.receipt-note{font-size:13px;color:#667568;text-align:center;margin-top:12px}
+.language-btn{border:1px solid #237a45;background:white;color:#237a45;padding:8px 13px;border-radius:7px;cursor:pointer;font-weight:700}
+.checkout-top{display:flex;justify-content:flex-end;margin-bottom:12px}
+@media(max-width:600px){
+.form-grid{grid-template-columns:1fr}
+.form-grid .full{grid-column:auto}
+.cart-row{grid-template-columns:1fr auto}
+.cart-row .remove-btn{grid-column:1/-1;justify-self:start}
+.checkout-panel{padding:15px}
+}
+</style>
 </head>
+
 <body>
-  <nav class="navbar">
-    <a href="index.html" class="logo">🌾 आपला शेतकरी</a>
-    <ul class="nav-links">
-      <li><a href="index.html">मुख्यपृष्ठ</a></li>
-      <li><a href="products.html">भाजीपाला</a></li>
-      <li><a href="feedback.html">Feedback</a></li>
-    </ul>
-  </nav>
 
-  <main class="checkout-wrap">
-    <h1>🛒 तुमची Cart आणि Checkout</h1>
+<nav class="navbar">
+<a href="index.html" class="logo">🌾 आपला शेतकरी</a>
+<ul class="nav-links">
+<li><a href="index.html" data-i18n="home">मुख्यपृष्ठ</a></li>
+<li><a href="products.html" data-i18n="products">भाजीपाला</a></li>
+<li><a href="feedback.html" data-i18n="feedback">अभिप्राय</a></li>
+</ul>
+</nav>
 
-    <section class="checkout-panel">
-      <h2>1. तुमची Products</h2>
-      <div id="cartItems"></div>
-      <div class="total-line"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
-    </section>
+<main class="checkout-wrap">
 
-    <section class="checkout-panel">
-      <h2>2. Customer Details</h2>
-      <form id="checkoutForm">
-        <div class="form-grid">
-          <label>पूर्ण नाव
-            <input id="customerName" type="text" required maxlength="80" autocomplete="name">
-          </label>
-          <label>मोबाईल नंबर
-            <input id="customerPhone" type="tel" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकी मोबाईल नंबर" autocomplete="tel-national">
-          </label>
-          <label class="full">पूर्ण पत्ता
-            <textarea id="customerAddress" rows="3" required maxlength="300" autocomplete="street-address"></textarea>
-          </label>
-        </div>
+<div class="checkout-top">
+<button class="language-btn" id="languageToggle" type="button">English</button>
+</div>
 
-        <div class="checkout-panel" style="margin:18px 0 0;padding:16px">
-          <h2>3. Payment</h2>
-          <p class="payment-note">पेमेंट पूर्ण करण्यासाठी कृपया खालील “Pay” बटणावर क्लिक करा.</p>
-          <button id="payButton" class="primary-btn" type="submit">Pay</button>
-        </div>
-      </form>
+<h1 data-i18n="pageTitle">🛒 तुमची Cart आणि Checkout</h1>
 
-      <p id="statusMessage" class="status-msg" role="status" aria-live="polite"></p>
+<section class="checkout-panel">
+<h2 data-i18n="productsTitle">1. तुमची उत्पादने</h2>
+<div id="cartItems"></div>
+<div class="total-line">
+<span data-i18n="total">एकूण रक्कम</span>
+<span id="cartTotal">₹0</span>
+</div>
+</section>
 
-      <section id="receiptSection" class="checkout-panel">
-        <h2>4. तुमची Receipt</h2>
-        <div id="receiptPaper" class="receipt-paper">
-          <h2>🌾 आपला शेतकरी</h2>
-          <h3>Order Receipt</h3>
-          <p><strong>Receipt ID:</strong> <span id="receiptId"></span></p>
-          <p><strong>Customer Name:</strong> <span id="receiptName"></span></p>
-          <p><strong>Mobile Number:</strong> <span id="receiptPhone"></span></p>
-          <p><strong>Address:</strong> <span id="receiptAddress"></span></p>
-          <p><strong>Date:</strong> <span id="receiptDate"></span></p>
-          <table>
-            <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
-            <tbody id="receiptProducts"></tbody>
-          </table>
-          <p class="receipt-total">Total Bill: <span id="receiptTotal"></span></p>
-          <p><strong>Payment Status:</strong> Successful</p>
-          <p class="receipt-note">Thank you for shopping with AplaShetkari!</p>
-        </div>
-        <button id="downloadReceipt" class="secondary-btn" type="button">⬇ Download Receipt PDF</button>
-      </section>
+<section class="checkout-panel">
+<h2 data-i18n="customerTitle">2. ग्राहकाची माहिती</h2>
 
-      <section id="whatsappOptions" class="checkout-panel">
-        <h2>5. WhatsApp Order Details</h2>
-        <p>खालील बटणावर क्लिक केल्यावर संबंधित WhatsApp Chat उघडेल. PDF पाठवण्यासाठी आधी Receipt डाउनलोड करा आणि WhatsApp मध्ये Attach करून Send करा.</p>
-        <a id="customerWhatsApp" class="wa-btn" target="_blank" rel="noopener">Customer WhatsApp वर Order पाठवा</a>
-        <a id="adminWhatsApp" class="wa-btn" target="_blank" rel="noopener">Admin WhatsApp वर Order पाठवा</a>
-      </section>
-    </section>
+<form id="checkoutForm">
+<div class="form-grid">
 
-    <p style="text-align:center"><a href="products.html">← आणखी Products निवडा</a></p>
-  </main>
+<label>
+<span data-i18n="nameLabel">पूर्ण नाव</span>
+<input id="customerName" type="text" required maxlength="80" autocomplete="name">
+</label>
 
-  <footer><p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p></footer>
+<label>
+<span data-i18n="phoneLabel">मोबाईल नंबर</span>
+<input id="customerPhone" type="tel" required inputmode="numeric"
+pattern="[0-9]{10}" maxlength="10"
+placeholder="10 अंकी मोबाईल नंबर" autocomplete="tel-national">
+</label>
 
-  <!-- Browser-based PDF generator. Marathi text is rendered by the browser. -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script>
-    const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbyANBImuuInOXFvJVYoJt1hGm6pr6VzXXn9cGuCG_yO2jiBgyV7omPbhIVSrlLDxfUo4w/exec";
-    const ADMIN_WHATSAPP = "919309295969";
-    const CART_KEY = "aplaShetkariCart";
+<label class="full">
+<span data-i18n="addressLabel">पूर्ण पत्ता</span>
+<textarea id="customerAddress" rows="3" required maxlength="300"
+autocomplete="street-address"></textarea>
+</label>
 
-    const cartItemsEl = document.getElementById("cartItems");
-    const totalEl = document.getElementById("cartTotal");
-    const statusEl = document.getElementById("statusMessage");
-    const payButton = document.getElementById("payButton");
-    const whatsappOptions = document.getElementById("whatsappOptions");
-    const receiptSection = document.getElementById("receiptSection");
-    let cart = readCart();
-    let completedOrder = null;
+</div>
 
-    function readCart() {
-      try {
-        const items = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-        return Array.isArray(items) ? items : [];
-      } catch {
-        return [];
-      }
-    }
+<div class="checkout-panel" style="margin:18px 0 0;padding:16px">
+<h2 data-i18n="paymentTitle">3. पेमेंट प्रक्रिया</h2>
 
-    function saveCart() {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-      renderCart();
-    }
+<p class="payment-note" data-i18n="paymentInstructions">
+कृपया तुमचे नाव, मोबाईल नंबर आणि पत्ता तपासा.
+त्यानंतर Pay बटणावर क्लिक करून पेमेंट प्रक्रिया पूर्ण करा.
+</p>
 
-    function totalAmount() {
-      return cart.reduce((sum, item) =>
-        sum + Number(item.price) * Number(item.quantity), 0);
-    }
+<button id="payButton" class="primary-btn" type="submit">
+Pay
+</button>
+</div>
+</form>
 
-    function renderCart() {
-      cartItemsEl.replaceChildren();
+<p id="statusMessage" class="status-msg" role="status" aria-live="polite"></p>
 
-      if (!cart.length) {
-        const empty = document.createElement("p");
-        empty.className = "empty-cart";
-        empty.textContent = "तुमची Cart रिकामी आहे. आधी Products Page वरून उत्पादने Add करा.";
-        cartItemsEl.appendChild(empty);
-        totalEl.textContent = "₹0";
-        payButton.disabled = true;
-        return;
-      }
+<section id="receiptSection" class="checkout-panel">
+<h2 data-i18n="receiptTitle">4. तुमची पावती</h2>
 
-      payButton.disabled = false;
+<div id="receiptPaper" class="receipt-paper">
+<h2>🌾 आपला शेतकरी</h2>
+<h3 id="receiptHeading">Order Receipt</h3>
 
-      cart.forEach((item, index) => {
-        const row = document.createElement("div");
-        row.className = "cart-row";
+<p><strong id="receiptIdLabel">Receipt ID:</strong>
+<span id="receiptId"></span></p>
 
-        const details = document.createElement("div");
-        const title = document.createElement("strong");
-        title.textContent = item.name;
+<p><strong id="receiptNameLabel">Customer Name:</strong>
+<span id="receiptName"></span></p>
 
-        const price = document.createElement("div");
-        price.textContent = "₹" + Number(item.price) + " × " + item.quantity;
-        details.append(title, price);
+<p><strong id="receiptPhoneLabel">Mobile Number:</strong>
+<span id="receiptPhone"></span></p>
 
-        const controls = document.createElement("div");
-        controls.className = "qty-controls";
+<p><strong id="receiptAddressLabel">Address:</strong>
+<span id="receiptAddress"></span></p>
 
-        const minus = document.createElement("button");
-        minus.type = "button";
-        minus.textContent = "−";
-        minus.addEventListener("click", () => {
-          item.quantity -= 1;
-          if (item.quantity <= 0) cart.splice(index, 1);
-          saveCart();
-        });
+<p><strong id="receiptDateLabel">Date:</strong>
+<span id="receiptDate"></span></p>
 
-        const qty = document.createElement("strong");
-        qty.textContent = item.quantity;
+<table>
+<thead>
+<tr>
+<th id="thProduct">Product</th>
+<th id="thQty">Qty</th>
+<th id="thPrice">Price</th>
+<th id="thAmount">Amount</th>
+</tr>
+</thead>
+<tbody id="receiptProducts"></tbody>
+</table>
 
-        const plus = document.createElement("button");
-        plus.type = "button";
-        plus.textContent = "+";
-        plus.addEventListener("click", () => {
-          item.quantity += 1;
-          saveCart();
-        });
+<p class="receipt-total">
+<span id="receiptTotalLabel">Total Bill:</span>
+<span id="receiptTotal"></span>
+</p>
 
-        controls.append(minus, qty, plus);
+<p><strong id="receiptPaymentLabel">Payment Status:</strong>
+<span id="receiptPaymentValue">Successful</span></p>
 
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "remove-btn";
-        remove.textContent = "Remove";
-        remove.addEventListener("click", () => {
-          cart.splice(index, 1);
-          saveCart();
-        });
+<p class="receipt-note" id="receiptThanks">
+Thank you for shopping with AplaShetkari!
+</p>
+</div>
 
-        row.append(details, controls, remove);
-        cartItemsEl.appendChild(row);
-      });
+<button id="downloadReceipt" class="secondary-btn" type="button"
+data-i18n="downloadPDF">
+⬇ पावती PDF डाउनलोड करा
+</button>
+</section>
 
-      totalEl.textContent = "₹" + totalAmount().toFixed(2);
-    }
+<section id="whatsappOptions" class="checkout-panel">
+<h2 data-i18n="whatsappTitle">5. WhatsApp ऑर्डर माहिती</h2>
 
-    function makeOrderMessage(order) {
-      const lines = [
-        "🌾 आपला शेतकरी - Order Receipt",
-        "नाव: " + order.name,
-        "मोबाईल: " + order.phone,
-        "पत्ता: " + order.address,
-        "Receipt ID: " + order.receiptId,
-        "",
-        "Products:"
-      ];
+<p data-i18n="whatsappInfo">
+खालील बटणावर क्लिक करून WhatsApp वर ऑर्डरची माहिती पाठवा.
+PDF पाठवण्यासाठी आधी पावती डाउनलोड करा आणि WhatsApp मध्ये Attach करा.
+</p>
 
-      order.products.forEach(p => {
-        lines.push("- " + p.name + " | Qty: " + p.quantity +
-          " | Rate: ₹" + p.price + " | Amount: ₹" +
-          (p.price * p.quantity).toFixed(2));
-      });
+<a id="customerWhatsApp" class="wa-btn" target="_blank" rel="noopener">
+Customer WhatsApp
+</a>
 
-      lines.push(
-        "",
-        "Total Bill: ₹" + order.totalAmount.toFixed(2),
-        "Payment Status: Successful",
-        "",
-        "Thank you for shopping with AplaShetkari!"
-      );
+<a id="adminWhatsApp" class="wa-btn" target="_blank" rel="noopener">
+Admin WhatsApp
+</a>
+</section>
 
-      return lines.join("\n");
-    }
+</section>
 
-    function fillReceipt(order) {
-      document.getElementById("receiptId").textContent = order.receiptId;
-      document.getElementById("receiptName").textContent = order.name;
-      document.getElementById("receiptPhone").textContent = order.phone;
-      document.getElementById("receiptAddress").textContent = order.address;
-      document.getElementById("receiptDate").textContent = order.receiptDate;
-      document.getElementById("receiptTotal").textContent =
-        "₹" + order.totalAmount.toFixed(2);
+<p style="text-align:center">
+<a href="products.html" data-i18n="backProducts">← आणखी उत्पादने निवडा</a>
+</p>
 
-      const tbody = document.getElementById("receiptProducts");
-      tbody.replaceChildren();
+</main>
 
-      order.products.forEach(product => {
-        const tr = document.createElement("tr");
-        [product.name, String(product.quantity),
-          "₹" + product.price.toFixed(2),
-          "₹" + (product.price * product.quantity).toFixed(2)
-        ].forEach(value => {
-          const td = document.createElement("td");
-          td.textContent = value;
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      });
-    }
+<footer>
+<p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
+</footer>
 
-    async function downloadReceiptPDF() {
-      if (!completedOrder) return;
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-      if (typeof html2pdf === "undefined") {
-        alert("PDF सुविधा लोड झाली नाही. इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.");
-        return;
-      }
+<script>
+const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbyANBImuuInOXFvJVYoJt1hGm6pr6VzXXn9cGuCG_yO2jiBgyV7omPbhIVSrlLDxfUo4w/exec";
+const ADMIN_WHATSAPP = "919309295969";
+const CART_KEY = "aplaShetkariCart";
 
-      const element = document.getElementById("receiptPaper");
-      const filename = "AplaShetkari-Receipt-" +
-        completedOrder.receiptId + ".pdf";
+const translations = {
+mr: {
+home:"मुख्यपृष्ठ",products:"भाजीपाला",feedback:"अभिप्राय",
+pageTitle:"🛒 तुमची Cart आणि Checkout",
+productsTitle:"1. तुमची उत्पादने",total:"एकूण रक्कम",
+customerTitle:"2. ग्राहकाची माहिती",nameLabel:"पूर्ण नाव",
+phoneLabel:"मोबाईल नंबर",addressLabel:"पूर्ण पत्ता",
+paymentTitle:"3. पेमेंट प्रक्रिया",
+paymentInstructions:"कृपया तुमचे नाव, मोबाईल नंबर आणि पत्ता तपासा. त्यानंतर Pay बटणावर क्लिक करून पेमेंट प्रक्रिया पूर्ण करा.",
+pay:"Pay",processing:"प्रक्रिया सुरू आहे...",
+receiptTitle:"4. तुमची पावती",
+downloadPDF:"⬇ पावती PDF डाउनलोड करा",
+whatsappTitle:"5. WhatsApp ऑर्डर माहिती",
+whatsappInfo:"खालील बटणावर क्लिक करून WhatsApp वर ऑर्डरची माहिती पाठवा. PDF पाठवण्यासाठी आधी पावती डाउनलोड करा आणि WhatsApp मध्ये Attach करा.",
+backProducts:"← आणखी उत्पादने निवडा",
+emptyCart:"तुमची Cart रिकामी आहे. आधी Products Page वरून उत्पादने Add करा.",
+remove:"काढून टाका",
+invalidPhone:"कृपया योग्य 10 अंकी मोबाईल नंबर टाका.",
+cartEmpty:"तुमची Cart रिकामी आहे.",
+checkDetails:"कृपया सर्व माहिती योग्यरीत्या भरा.",
+processingMessage:"पेमेंट प्रक्रिया सुरू आहे. कृपया थोडा वेळ थांबा...",
+saved:"✅ पेमेंट प्रक्रिया पूर्ण झाली आणि ऑर्डर Google Sheet मध्ये सेव्ह झाली आहे!",
+uncertain:"पेमेंट प्रक्रिया पाठवली आहे; पण Google Sheet कडून खात्रीशीर प्रतिसाद मिळाला नाही. कृपया OrganicFarmOrders Sheet तपासा. तपासल्याशिवाय पुन्हा Pay करू नका.",
+serverError:"ऑर्डर सेव्ह झाली नाही: ",
+networkError:"नेटवर्कची अडचण आली. ऑर्डर सेव्ह झाली आहे की नाही हे आधी Sheet मध्ये तपासा.",
+pdfError:"PDF सुविधा लोड झाली नाही. इंटरनेट कनेक्शन तपासून पुन्हा प्रयत्न करा.",
+customerWA:"ग्राहकाला WhatsApp वर माहिती पाठवा",
+adminWA:"Admin ला WhatsApp वर माहिती पाठवा",
+receiptHeading:"ऑर्डर पावती",
+receiptId:"पावती क्रमांक:",
+receiptName:"ग्राहकाचे नाव:",
+receiptPhone:"मोबाईल नंबर:",
+receiptAddress:"पत्ता:",
+receiptDate:"दिनांक:",
+thProduct:"उत्पादन",thQty:"संख्या",thPrice:"दर",thAmount:"रक्कम",
+receiptTotal:"एकूण बिल:",
+receiptPayment:"पेमेंट स्थिती:",
+receiptSuccessful:"यशस्वी",
+thanks:"आपला शेतकरी निवडल्याबद्दल धन्यवाद!",
+orderMessage:"🌾 आपला शेतकरी - ऑर्डर पावती",
+name:"नाव",phone:"मोबाईल",address:"पत्ता",
+receipt:"पावती क्रमांक",quantity:"संख्या",rate:"दर",
+amount:"रक्कम",paymentStatus:"पेमेंट स्थिती: यशस्वी",
+thankYou:"आपला शेतकरी निवडल्याबद्दल धन्यवाद!"
+},
+en: {
+home:"Home",products:"Products",feedback:"Feedback",
+pageTitle:"🛒 Your Cart & Checkout",
+productsTitle:"1. Your Products",total:"Total Amount",
+customerTitle:"2. Customer Details",nameLabel:"Full Name",
+phoneLabel:"Mobile Number",addressLabel:"Full Address",
+paymentTitle:"3. Payment Process",
+paymentInstructions:"Please check your name, mobile number and address. Then click the Pay button to complete the payment process.",
+pay:"Pay",processing:"Processing...",
+receiptTitle:"4. Your Receipt",
+downloadPDF:"⬇ Download Receipt PDF",
+whatsappTitle:"5. WhatsApp Order Details",
+whatsappInfo:"Click below to send order details on WhatsApp. To send the PDF, download the receipt first and attach it in WhatsApp.",
+backProducts:"← Choose More Products",
+emptyCart:"Your cart is empty. Please add products from the Products page.",
+remove:"Remove",
+invalidPhone:"Please enter a valid 10-digit mobile number.",
+cartEmpty:"Your cart is empty.",
+checkDetails:"Please enter all details correctly.",
+processingMessage:"Payment process started. Please wait...",
+saved:"✅ Payment process completed and the order was saved in Google Sheet!",
+uncertain:"The order request was sent, but a confirmation was not received from Google Sheet. Please check the OrganicFarmOrders Sheet. Do not click Pay again before checking.",
+serverError:"Order was not saved: ",
+networkError:"A network issue occurred. Please check the Sheet before trying again.",
+pdfError:"PDF service could not load. Check your internet connection and try again.",
+customerWA:"Send Details to Customer WhatsApp",
+adminWA:"Send Details to Admin WhatsApp",
+receiptHeading:"Order Receipt",
+receiptId:"Receipt ID:",
+receiptName:"Customer Name:",
+receiptPhone:"Mobile Number:",
+receiptAddress:"Address:",
+receiptDate:"Date:",
+thProduct:"Product",thQty:"Qty",thPrice:"Price",thAmount:"Amount",
+receiptTotal:"Total Bill:",
+receiptPayment:"Payment Status:",
+receiptSuccessful:"Successful",
+thanks:"Thank you for shopping with AplaShetkari!",
+orderMessage:"🌾 AplaShetkari - Order Receipt",
+name:"Name",phone:"Mobile",address:"Address",
+receipt:"Receipt ID",quantity:"Qty",rate:"Rate",
+amount:"Amount",paymentStatus:"Payment Status: Successful",
+thankYou:"Thank you for shopping with AplaShetkari!"
+}
+};
 
-      const options = {
-        margin: 10,
-        filename,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-      };
+let language = localStorage.getItem("aplaLanguage") || "mr";
+if(language !== "mr" && language !== "en") language = "mr";
 
-      await html2pdf().set(options).from(element).save();
-    }
+const cartItemsEl = document.getElementById("cartItems");
+const totalEl = document.getElementById("cartTotal");
+const statusEl = document.getElementById("statusMessage");
+const payButton = document.getElementById("payButton");
+const whatsappOptions = document.getElementById("whatsappOptions");
+const receiptSection = document.getElementById("receiptSection");
 
-    document.getElementById("downloadReceipt")
-      .addEventListener("click", downloadReceiptPDF);
+let cart = readCart();
+let completedOrder = null;
 
-    document.getElementById("checkoutForm")
-      .addEventListener("submit", async function(event) {
-        event.preventDefault();
+function t(key){
+return translations[language][key] || key;
+}
 
-        if (!cart.length) {
-          statusEl.textContent = "Cart रिकामी आहे.";
-          return;
-        }
+function applyLanguage(){
+document.documentElement.lang = language;
 
-        const name = document.getElementById("customerName").value.trim();
-        const phone = document.getElementById("customerPhone").value.trim();
-        const address = document.getElementById("customerAddress").value.trim();
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+const key = el.getAttribute("data-i18n");
+el.textContent = t(key);
+});
 
-        if (!/^[0-9]{10}$/.test(phone)) {
-          statusEl.textContent = "कृपया योग्य 10 अंकी मोबाईल नंबर टाका.";
-          return;
-        }
+document.getElementById("languageToggle").textContent =
+language === "mr" ? "English" : "मराठी";
 
-        const productsForOrder = cart.map(item => ({
-          name: String(item.name),
-          price: Number(item.price),
-          quantity: Number(item.quantity)
-        }));
+document.getElementById("customerPhone").placeholder =
+language === "mr" ? "10 अंकी मोबाईल नंबर" : "10-digit mobile number";
 
-        const order = {
-          name,
-          phone,
-          address,
-          products: productsForOrder,
-          totalAmount: Number(totalAmount().toFixed(2)),
-          paymentMode: "Dummy Payment",
-          paymentStatus: "Demo Successful"
-        };
+document.getElementById("receiptHeading").textContent = t("receiptHeading");
+document.getElementById("receiptIdLabel").textContent = t("receiptId");
+document.getElementById("receiptNameLabel").textContent = t("receiptName");
+document.getElementById("receiptPhoneLabel").textContent = t("receiptPhone");
+document.getElementById("receiptAddressLabel").textContent = t("receiptAddress");
+document.getElementById("receiptDateLabel").textContent = t("receiptDate");
+document.getElementById("thProduct").textContent = t("thProduct");
+document.getElementById("thQty").textContent = t("thQty");
+document.getElementById("thPrice").textContent = t("thPrice");
+document.getElementById("thAmount").textContent = t("thAmount");
+document.getElementById("receiptTotalLabel").textContent = t("receiptTotal");
+document.getElementById("receiptPaymentLabel").textContent = t("receiptPayment");
+document.getElementById("receiptPaymentValue").textContent = t("receiptSuccessful");
+document.getElementById("receiptThanks").textContent = t("thanks");
 
-        payButton.disabled = true;
-        payButton.textContent = "Processing Payment...";
-        statusEl.className = "status-msg";
-        statusEl.textContent = "पेमेंट प्रक्रिया सुरू आहे. कृपया थोडा वेळ थांबा...";
-        whatsappOptions.style.display = "none";
-        receiptSection.style.display = "none";
+if(completedOrder){
+document.getElementById("customerWhatsApp").textContent =
+t("customerWA");
+document.getElementById("adminWhatsApp").textContent = t("adminWA");
+}
 
-        try {
-          // Apps Script cross-origin response may be blocked by the browser.
-          // no-cors allows the simple text/plain POST to reach the Apps Script endpoint.
-          // The response is opaque, so the browser cannot confirm the Sheet write.
-          await fetch(ORDER_API_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-              "Content-Type": "text/plain;charset=utf-8"
-            },
-            body: JSON.stringify(order)
-          });
+if(!payButton.disabled || !cart.length){
+payButton.textContent = t("pay");
+}
 
-          // Small simulated processing delay for the college-project payment flow.
-          await new Promise(resolve => setTimeout(resolve, 900));
+renderCart();
+}
 
-          const now = new Date();
-          completedOrder = {
-            ...order,
-            receiptId: "AS-" + now.getTime(),
-            receiptDate: now.toLocaleString("en-IN")
-          };
+document.getElementById("languageToggle").addEventListener("click",()=>{
+language = language === "mr" ? "en" : "mr";
+localStorage.setItem("aplaLanguage",language);
+applyLanguage();
+});
 
-          fillReceipt(completedOrder);
+function readCart(){
+try{
+const items = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+return Array.isArray(items) ? items : [];
+}catch(error){
+return [];
+}
+}
 
-          const message = makeOrderMessage(completedOrder);
-          const encodedMessage = encodeURIComponent(message);
+function saveCart(){
+localStorage.setItem(CART_KEY,JSON.stringify(cart));
+renderCart();
+}
 
-          const customerLink = document.getElementById("customerWhatsApp");
-          customerLink.href =
-            "https://wa.me/91" + phone + "?text=" + encodedMessage;
-          customerLink.textContent = "Send Receipt to " + name;
+function totalAmount(){
+return cart.reduce((sum,item)=>
+sum + Number(item.price) * Number(item.quantity),0);
+}
 
-          document.getElementById("adminWhatsApp").href =
-            "https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodedMessage;
+function renderCart(){
+cartItemsEl.replaceChildren();
 
-          localStorage.removeItem(CART_KEY);
-          cart = [];
-          renderCart();
+if(!cart.length){
+const empty = document.createElement("p");
+empty.className = "empty-cart";
+empty.textContent = t("emptyCart");
+cartItemsEl.appendChild(empty);
+totalEl.textContent = "₹0";
+payButton.disabled = true;
+payButton.textContent = t("pay");
+return;
+}
 
-          statusEl.className = "status-msg success-msg";
-          statusEl.textContent =
-            "✅ Payment Successful! तुमची Receipt तयार आहे. ऑर्डरची माहिती Google Sheet कडे पाठवली आहे.";
+payButton.disabled = false;
+payButton.textContent = t("pay");
 
-          receiptSection.style.display = "block";
-          whatsappOptions.style.display = "block";
-          payButton.textContent = "Payment Successful";
+cart.forEach((item,index)=>{
+const row = document.createElement("div");
+row.className = "cart-row";
 
-        } catch (error) {
-          console.error("Order submit error:", error);
-          statusEl.textContent = "ऑर्डर पाठवताना नेटवर्कची अडचण आली. इंटरनेट तपासून पुन्हा प्रयत्न करा.";
-          payButton.disabled = false;
-          payButton.textContent = "Pay";
-        }
-      });
+const details = document.createElement("div");
+const title = document.createElement("strong");
+title.textContent = item.name;
 
-    renderCart();
-  </script>
+const price = document.createElement("div");
+price.textContent = "₹" + Number(item.price) + " × " + item.quantity;
+details.append(title,price);
+
+const controls = document.createElement("div");
+controls.className = "qty-controls";
+
+const minus = document.createElement("button");
+minus.type = "button";
+minus.textContent = "−";
+minus.addEventListener("click",()=>{
+item.quantity = Number(item.quantity)-1;
+if(item.quantity <= 0) cart.splice(index,1);
+saveCart();
+});
+
+const qty = document.createElement("strong");
+qty.textContent = item.quantity;
+
+const plus = document.createElement("button");
+plus.type = "button";
+plus.textContent = "+";
+plus.addEventListener("click",()=>{
+item.quantity = Number(item.quantity)+1;
+saveCart();
+});
+
+controls.append(minus,qty,plus);
+
+const remove = document.createElement("button");
+remove.type = "button";
+remove.className = "remove-btn";
+remove.textContent = t("remove");
+remove.addEventListener("click",()=>{
+cart.splice(index,1);
+saveCart();
+});
+
+row.append(details,controls,remove);
+cartItemsEl.appendChild(row);
+});
+
+totalEl.textContent = "₹" + totalAmount().toFixed(2);
+}
+
+function makeOrderMessage(order){
+const lines = [
+t("orderMessage"),
+t("name")+": "+order.name,
+t("phone")+": "+order.phone,
+t("address")+": "+order.address,
+t("receipt")+": "+order.receiptId,
+"",
+"Products:"
+];
+
+order.products.forEach(p=>{
+lines.push("- "+p.name+" | "+t("quantity")+": "+p.quantity+
+" | "+t("rate")+": ₹"+p.price+
+" | "+t("amount")+": ₹"+(p.price*p.quantity).toFixed(2));
+});
+
+lines.push(
+"",
+t("receiptTotal")+" ₹"+order.totalAmount.toFixed(2),
+t("paymentStatus"),
+"",
+t("thankYou")
+);
+
+return lines.join("\n");
+}
+
+function fillReceipt(order){
+document.getElementById("receiptId").textContent = order.receiptId;
+document.getElementById("receiptName").textContent = order.name;
+document.getElementById("receiptPhone").textContent = order.phone;
+document.getElementById("receiptAddress").textContent = order.address;
+document.getElementById("receiptDate").textContent = order.receiptDate;
+document.getElementById("receiptTotal").textContent =
+"₹"+order.totalAmount.toFixed(2);
+
+const tbody = document.getElementById("receiptProducts");
+tbody.replaceChildren();
+
+order.products.forEach(product=>{
+const tr = document.createElement("tr");
+
+[
+product.name,
+String(product.quantity),
+"₹"+product.price.toFixed(2),
+"₹"+(product.price*product.quantity).toFixed(2)
+].forEach(value=>{
+const td = document.createElement("td");
+td.textContent = value;
+tr.appendChild(td);
+});
+
+tbody.appendChild(tr);
+});
+}
+
+async function downloadReceiptPDF(){
+if(!completedOrder) return;
+
+if(typeof html2pdf === "undefined"){
+alert(t("pdfError"));
+return;
+}
+
+const filename = "AplaShetkari-Receipt-"+completedOrder.receiptId+".pdf";
+
+await html2pdf().set({
+margin:10,
+filename:filename,
+image:{type:"jpeg",quality:0.98},
+html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
+jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+}).from(document.getElementById("receiptPaper")).save();
+}
+
+document.getElementById("downloadReceipt")
+.addEventListener("click",downloadReceiptPDF);
+
+document.getElementById("checkoutForm")
+.addEventListener("submit",async function(event){
+
+event.preventDefault();
+
+if(!cart.length){
+statusEl.textContent = t("cartEmpty");
+return;
+}
+
+const name = document.getElementById("customerName").value.trim();
+const phone = document.getElementById("customerPhone").value.trim();
+const address = document.getElementById("customerAddress").value.trim();
+
+if(!name || !address){
+statusEl.textContent = t("checkDetails");
+return;
+}
+
+if(!/^[0-9]{10}$/.test(phone)){
+statusEl.textContent = t("invalidPhone");
+return;
+}
+
+const productsForOrder = cart.map(item=>({
+name:String(item.name),
+price:Number(item.price),
+quantity:Number(item.quantity)
+}));
+
+if(productsForOrder.some(p=>
+!p.name || !Number.isFinite(p.price) || p.price < 0 ||
+!Number.isInteger(p.quantity) || p.quantity <= 0
+)){
+statusEl.textContent = t("checkDetails");
+return;
+}
+
+const order = {
+name:name,
+phone:phone,
+address:address,
+products:productsForOrder,
+totalAmount:Number(totalAmount().toFixed(2)),
+paymentMode:"Project Payment",
+paymentStatus:"Successful"
+};
+
+payButton.disabled = true;
+payButton.textContent = t("processing");
+statusEl.className = "status-msg";
+statusEl.textContent = t("processingMessage");
+whatsappOptions.style.display = "none";
+receiptSection.style.display = "none";
+
+try{
+
+const response = await fetch(ORDER_API_URL,{
+method:"POST",
+headers:{
+"Content-Type":"text/plain;charset=utf-8"
+},
+body:JSON.stringify(order)
+});
+
+const result = (await response.text()).trim();
+
+if(!response.ok || !result.includes("Order Saved")){
+throw new Error(result || "No confirmation from server");
+}
+
+const now = new Date();
+
+completedOrder = {
+...order,
+receiptId:"AS-"+now.getTime(),
+receiptDate:now.toLocaleString(language === "mr" ? "mr-IN" : "en-IN")
+};
+
+fillReceipt(completedOrder);
+
+const message = makeOrderMessage(completedOrder);
+const encodedMessage = encodeURIComponent(message);
+
+const customerLink = document.getElementById("customerWhatsApp");
+customerLink.href = "https://wa.me/91"+phone+"?text="+encodedMessage;
+customerLink.textContent = t("customerWA");
+
+const adminLink = document.getElementById("adminWhatsApp");
+adminLink.href = "https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodedMessage;
+adminLink.textContent = t("adminWA");
+
+localStorage.removeItem(CART_KEY);
+cart = [];
+renderCart();
+
+statusEl.className = "status-msg success-msg";
+statusEl.textContent = t("saved");
+
+receiptSection.style.display = "block";
+whatsappOptions.style.display = "block";
+payButton.textContent = t("pay");
+
+}catch(error){
+
+console.error("Order submission error:",error);
+
+statusEl.className = "status-msg error-msg";
+
+if(error.message && error.message.startsWith("Error:")){
+statusEl.textContent = t("serverError")+error.message;
+}else{
+statusEl.textContent = t("uncertain");
+}
+
+payButton.disabled = false;
+payButton.textContent = t("pay");
+}
+});
+
+applyLanguage();
+renderCart();
+</script>
+
 </body>
 </html>
