@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -9,38 +9,92 @@
     <meta name="description" content="आपला शेतकरी - ताजा भाजीपाला आणि शेतातील उत्पादने थेट शेतातून तुमच्या घरापर्यंत.">
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .language-toggle {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .language-toggle:hover {
+            background: #146c43;
+        }
+
+        @media (max-width: 600px) {
+            .language-toggle {
+                margin: 5px 0;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- Navigation -->
     <nav class="navbar">
-        <a href="index.html" class="logo">🌾 आपला शेतकरी</a>
+
+        <a href="index.html" class="logo">
+            🌾 <span data-mr="आपला शेतकरी" data-en="AplaShetkari">आपला शेतकरी</span>
+        </a>
 
         <ul class="nav-links">
-            <li><a href="index.html">मुख्यपृष्ठ</a></li>
-            <li><a href="products.html">भाजीपाला</a></li>
-            <li><a href="#about">आमच्याबद्दल</a></li>
-            <li><a href="#contact">संपर्क</a></li>
+            <li><a href="index.html" data-mr="मुख्यपृष्ठ" data-en="Home">मुख्यपृष्ठ</a></li>
+            <li><a href="products.html" data-mr="भाजीपाला" data-en="Products">भाजीपाला</a></li>
+            <li><a href="#about" data-mr="आमच्याबद्दल" data-en="About Us">आमच्याबद्दल</a></li>
+            <li><a href="#contact" data-mr="संपर्क" data-en="Contact">संपर्क</a></li>
             <li><a href="admin.html">Admin</a></li>
-            <li><a href="feedback.html">Feedback</a></li>
+            <li><a href="feedback.html" data-mr="अभिप्राय" data-en="Feedback">अभिप्राय</a></li>
         </ul>
+
+        <button type="button" class="language-toggle" id="languageToggle">
+            English
+        </button>
+
     </nav>
 
     <!-- Availability Headline -->
     <div class="headline">
-        <p>🌱 शेतातून थेट तुमच्या घरापर्यंत | आजचे उपलब्ध उत्पादन पाहण्यासाठी भाजीपाला विभागाला भेट द्या.</p>
+        <p
+            data-mr="🌱 शेतातून थेट तुमच्या घरापर्यंत | आजचे उपलब्ध उत्पादन पाहण्यासाठी भाजीपाला विभागाला भेट द्या."
+            data-en="🌱 Directly from farms to your home | Visit our Products section to see today's available products."
+        >
+            🌱 शेतातून थेट तुमच्या घरापर्यंत | आजचे उपलब्ध उत्पादन पाहण्यासाठी भाजीपाला विभागाला भेट द्या.
+        </p>
     </div>
 
     <!-- Hero Section -->
     <header class="hero">
         <div class="hero-content">
-            <span class="hero-tag">🌿 शेतकरी आणि ग्राहक यांना जोडणारा उपक्रम</span>
 
-            <h1>आपला शेतकरी</h1>
+            <span
+                class="hero-tag"
+                data-mr="🌿 शेतकरी आणि ग्राहक यांना जोडणारा उपक्रम"
+                data-en="🌿 Connecting Farmers and Customers"
+            >
+                🌿 शेतकरी आणि ग्राहक यांना जोडणारा उपक्रम
+            </span>
 
-            <h2>ताजेपणा शेताचा, विश्वास तुमचा!</h2>
+            <h1 data-mr="आपला शेतकरी" data-en="AplaShetkari">
+                आपला शेतकरी
+            </h1>
 
-            <p>
+            <h2
+                data-mr="ताजेपणा शेताचा, विश्वास तुमचा!"
+                data-en="Farm Freshness, Your Trust!"
+            >
+                ताजेपणा शेताचा, विश्वास तुमचा!
+            </h2>
+
+            <p
+                data-mr="शेतातील ताजा भाजीपाला आणि शेती उत्पादने ग्राहकांपर्यंत पोहोचवण्याचा आमचा प्रयत्न. शेतकऱ्यांना बाजारपेठ आणि ग्राहकांना उत्पादनांची माहिती एकाच ठिकाणी मिळवून देणे हे आमचे उद्दिष्ट आहे."
+                data-en="We aim to bring fresh vegetables and agricultural products directly from farms to customers. Our goal is to help farmers reach markets and make product information easily available to customers in one place."
+            >
                 शेतातील ताजा भाजीपाला आणि शेती उत्पादने
                 ग्राहकांपर्यंत पोहोचवण्याचा आमचा प्रयत्न.
                 शेतकऱ्यांना बाजारपेठ आणि ग्राहकांना उत्पादनांची
@@ -48,89 +102,225 @@
             </p>
 
             <div class="hero-buttons">
-                <a href="products.html" class="btn">उत्पादने पहा →</a>
-                <a href="#about" class="btn btn-outline">आमच्याबद्दल</a>
+                <a
+                    href="products.html"
+                    class="btn"
+                    data-mr="उत्पादने पहा →"
+                    data-en="Explore Products →"
+                >
+                    उत्पादने पहा →
+                </a>
+
+                <a
+                    href="#about"
+                    class="btn btn-outline"
+                    data-mr="आमच्याबद्दल"
+                    data-en="About Us"
+                >
+                    आमच्याबद्दल
+                </a>
             </div>
+
         </div>
     </header>
 
-    <!-- Project Introduction -->
+    <!-- About Section -->
     <section class="about" id="about">
+
         <div class="section-heading">
-            <span>OUR PURPOSE</span>
-            <h2>Farm-to-Home म्हणजे काय?</h2>
-            <p>
+
+            <span data-mr="आमचा उद्देश" data-en="OUR PURPOSE">
+                OUR PURPOSE
+            </span>
+
+            <h2
+                data-mr="Farm-to-Home म्हणजे काय?"
+                data-en="What is Farm-to-Home?"
+            >
+                Farm-to-Home म्हणजे काय?
+            </h2>
+
+            <p
+                data-mr="शेतकऱ्यांनी उत्पादित केलेला माल आणि ग्राहक यांच्यातील अंतर कमी करण्यासाठी तयार केलेली ऑनलाइन शॉपिंग वेबसाइट."
+                data-en="An online shopping website created to reduce the gap between farmers and customers."
+            >
                 शेतकऱ्यांनी उत्पादित केलेला माल आणि ग्राहक यांच्यातील
                 अंतर कमी करण्यासाठी तयार केलेली ऑनलाइन शॉपिंग वेबसाइट.
             </p>
+
         </div>
 
         <div class="features">
+
             <article class="feature-box">
                 <div class="feature-icon">🌱</div>
-                <h3>शेतीची माहिती</h3>
-                <p>शेती उत्पादने आणि नैसर्गिक शेती पद्धतींबद्दल माहिती.</p>
+
+                <h3 data-mr="शेतीची माहिती" data-en="Agriculture Information">
+                    शेतीची माहिती
+                </h3>
+
+                <p
+                    data-mr="शेती उत्पादने आणि नैसर्गिक शेती पद्धतींबद्दल माहिती."
+                    data-en="Information about agricultural products and natural farming methods."
+                >
+                    शेती उत्पादने आणि नैसर्गिक शेती पद्धतींबद्दल माहिती.
+                </p>
             </article>
 
             <article class="feature-box">
                 <div class="feature-icon">🚜</div>
-                <h3>शेतकऱ्यांना मदत</h3>
-                <p>शेतकऱ्यांना त्यांच्या उत्पादनांची माहिती ग्राहकांपर्यंत पोहोचवण्याची संधी.</p>
+
+                <h3 data-mr="शेतकऱ्यांना मदत" data-en="Support for Farmers">
+                    शेतकऱ्यांना मदत
+                </h3>
+
+                <p
+                    data-mr="शेतकऱ्यांना त्यांच्या उत्पादनांची माहिती ग्राहकांपर्यंत पोहोचवण्याची संधी."
+                    data-en="An opportunity for farmers to share their product information with customers."
+                >
+                    शेतकऱ्यांना त्यांच्या उत्पादनांची माहिती ग्राहकांपर्यंत पोहोचवण्याची संधी.
+                </p>
             </article>
 
             <article class="feature-box">
                 <div class="feature-icon">🛒</div>
-                <h3>सुलभ खरेदी</h3>
-                <p>उपलब्ध उत्पादने, त्यांचे दर आणि माहिती एकाच ठिकाणी पाहण्याची सुविधा.</p>
+
+                <h3 data-mr="सुलभ खरेदी" data-en="Easy Shopping">
+                    सुलभ खरेदी
+                </h3>
+
+                <p
+                    data-mr="उपलब्ध उत्पादने, त्यांचे दर आणि माहिती एकाच ठिकाणी पाहण्याची सुविधा."
+                    data-en="View available products, prices and details in one place."
+                >
+                    उपलब्ध उत्पादने, त्यांचे दर आणि माहिती एकाच ठिकाणी पाहण्याची सुविधा.
+                </p>
             </article>
+
         </div>
     </section>
 
     <!-- Organic Farming -->
     <section class="why-us">
+
         <div class="section-heading">
-            <span>ORGANIC FARMING</span>
-            <h2>सेंद्रिय शेतीचे महत्त्व</h2>
-            <p>
+
+            <span data-mr="सेंद्रिय शेती" data-en="ORGANIC FARMING">
+                ORGANIC FARMING
+            </span>
+
+            <h2 data-mr="सेंद्रिय शेतीचे महत्त्व" data-en="Importance of Organic Farming">
+                सेंद्रिय शेतीचे महत्त्व
+            </h2>
+
+            <p
+                data-mr="सेंद्रिय शेतीमध्ये नैसर्गिक पद्धती आणि संसाधनांच्या योग्य वापरावर भर दिला जातो."
+                data-en="Organic farming focuses on natural methods and the responsible use of resources."
+            >
                 सेंद्रिय शेतीमध्ये नैसर्गिक पद्धती आणि संसाधनांच्या
                 योग्य वापरावर भर दिला जातो.
             </p>
+
         </div>
 
         <div class="features">
+
             <article class="feature-box">
                 <div class="feature-icon">🌿</div>
-                <h3>नैसर्गिक पद्धती</h3>
-                <p>जमिनीचे आरोग्य आणि नैसर्गिक संसाधनांचे जतन करण्यावर भर.</p>
+
+                <h3 data-mr="नैसर्गिक पद्धती" data-en="Natural Methods">
+                    नैसर्गिक पद्धती
+                </h3>
+
+                <p
+                    data-mr="जमिनीचे आरोग्य आणि नैसर्गिक संसाधनांचे जतन करण्यावर भर."
+                    data-en="Focus on maintaining soil health and conserving natural resources."
+                >
+                    जमिनीचे आरोग्य आणि नैसर्गिक संसाधनांचे जतन करण्यावर भर.
+                </p>
             </article>
 
             <article class="feature-box">
                 <div class="feature-icon">🌍</div>
-                <h3>पर्यावरण संवर्धन</h3>
-                <p>शेतीमध्ये पर्यावरणपूरक पद्धतींचा वापर करण्यास प्रोत्साहन.</p>
+
+                <h3 data-mr="पर्यावरण संवर्धन" data-en="Environmental Protection">
+                    पर्यावरण संवर्धन
+                </h3>
+
+                <p
+                    data-mr="शेतीमध्ये पर्यावरणपूरक पद्धतींचा वापर करण्यास प्रोत्साहन."
+                    data-en="Encouraging the use of environment-friendly farming practices."
+                >
+                    शेतीमध्ये पर्यावरणपूरक पद्धतींचा वापर करण्यास प्रोत्साहन.
+                </p>
             </article>
 
             <article class="feature-box">
                 <div class="feature-icon">🤝</div>
-                <h3>थेट संपर्क</h3>
-                <p>शेतकरी आणि ग्राहक यांच्यातील संपर्क अधिक सोपा करण्याचा प्रयत्न.</p>
+
+                <h3 data-mr="थेट संपर्क" data-en="Direct Connection">
+                    थेट संपर्क
+                </h3>
+
+                <p
+                    data-mr="शेतकरी आणि ग्राहक यांच्यातील संपर्क अधिक सोपा करण्याचा प्रयत्न."
+                    data-en="Making communication between farmers and customers easier."
+                >
+                    शेतकरी आणि ग्राहक यांच्यातील संपर्क अधिक सोपा करण्याचा प्रयत्न.
+                </p>
             </article>
+
         </div>
     </section>
 
-    <!-- Call to Action -->
+    <!-- Shop CTA -->
     <section class="shop-cta">
-        <h2>आजची उपलब्ध उत्पादने पाहिली का?</h2>
-        <p>उत्पादनांची माहिती आणि दर पाहण्यासाठी आमच्या Products Page ला भेट द्या.</p>
-        <a href="products.html" class="btn">भाजीपाला पहा →</a>
+
+        <h2
+            data-mr="आजची उपलब्ध उत्पादने पाहिली का?"
+            data-en="Have You Checked Today's Available Products?"
+        >
+            आजची उपलब्ध उत्पादने पाहिली का?
+        </h2>
+
+        <p
+            data-mr="उत्पादनांची माहिती आणि दर पाहण्यासाठी आमच्या Products Page ला भेट द्या."
+            data-en="Visit our Products page to view product details and prices."
+        >
+            उत्पादनांची माहिती आणि दर पाहण्यासाठी आमच्या Products Page ला भेट द्या.
+        </p>
+
+        <a
+            href="products.html"
+            class="btn"
+            data-mr="भाजीपाला पहा →"
+            data-en="View Products →"
+        >
+            भाजीपाला पहा →
+        </a>
+
     </section>
 
     <!-- Contact -->
     <section class="contact" id="contact">
+
         <div class="section-heading">
-            <span>GET IN TOUCH</span>
-            <h2>आमच्याशी संपर्क साधा</h2>
-            <p>आपल्या प्रश्नांसाठी किंवा उत्पादनांविषयी अधिक माहितीसाठी संपर्क करा.</p>
+
+            <span data-mr="संपर्क साधा" data-en="GET IN TOUCH">
+                GET IN TOUCH
+            </span>
+
+            <h2 data-mr="आमच्याशी संपर्क साधा" data-en="Contact Us">
+                आमच्याशी संपर्क साधा
+            </h2>
+
+            <p
+                data-mr="आपल्या प्रश्नांसाठी किंवा उत्पादनांविषयी अधिक माहितीसाठी संपर्क करा."
+                data-en="Contact us for your questions or for more information about our products."
+            >
+                आपल्या प्रश्नांसाठी किंवा उत्पादनांविषयी अधिक माहितीसाठी संपर्क करा.
+            </p>
+
         </div>
 
         <p>📞 9309295969</p>
@@ -140,16 +330,62 @@
             target="_blank"
             rel="noopener noreferrer"
             class="btn"
+            data-mr="WhatsApp वर संपर्क करा"
+            data-en="Contact on WhatsApp"
         >
             WhatsApp वर संपर्क करा
         </a>
+
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
-        <p>शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!</p>
+
+        <p
+            data-mr="© 2026 आपला शेतकरी | Farm-to-Home Shopping Website"
+            data-en="© 2026 AplaShetkari | Farm-to-Home Shopping Website"
+        >
+            © 2026 आपला शेतकरी | Farm-to-Home Shopping Website
+        </p>
+
+        <p
+            data-mr="शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!"
+            data-en="From Farmers to Customers — With Trust!"
+        >
+            शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!
+        </p>
+
     </footer>
+
+    <!-- Language Script -->
+    <script>
+        (function () {
+            const toggleButton = document.getElementById("languageToggle");
+            const savedLanguage = localStorage.getItem("aplaLanguage") || "mr";
+
+            function changeLanguage(language) {
+                document.documentElement.lang = language;
+
+                document.querySelectorAll("[data-mr][data-en]").forEach(function (element) {
+                    element.textContent = element.getAttribute(
+                        language === "mr" ? "data-mr" : "data-en"
+                    );
+                });
+
+                toggleButton.textContent = language === "mr" ? "English" : "मराठी";
+
+                localStorage.setItem("aplaLanguage", language);
+            }
+
+            toggleButton.addEventListener("click", function () {
+                const currentLanguage = localStorage.getItem("aplaLanguage") || "mr";
+                changeLanguage(currentLanguage === "mr" ? "en" : "mr");
+            });
+
+            changeLanguage(savedLanguage);
+        })();
+    </script>
 
 </body>
 </html>
+```
