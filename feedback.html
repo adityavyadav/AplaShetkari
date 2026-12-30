@@ -1,142 +1,282 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Feedback | आपला शेतकरी</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    .feedback-header{background:#15552f;color:#fff;text-align:center;padding:46px 6%}
-    .feedback-header h1{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
-    .feedback-header p{color:#e3efe4}
-    .feedback-card{width:min(92%,650px);margin:38px auto 60px;background:#fff;padding:30px;border-radius:18px;box-shadow:0 8px 28px rgba(25,65,37,.09)}
-    .feedback-card h2{color:#15552f;margin-bottom:8px}
-    .feedback-note{color:#667568;font-size:14px;margin-bottom:22px}
-    .form-group{margin:17px 0}
-    .form-group label{display:block;font-weight:600;margin-bottom:7px;color:#26352a}
-    .form-group input,.form-group textarea{width:100%;padding:12px 13px;border:1px solid #d7e2d5;border-radius:9px;background:#fff}
-    .form-group textarea{min-height:120px;resize:vertical}
-    .rating-options{display:flex;gap:12px;flex-wrap:wrap}
-    .rating-options label{display:flex;align-items:center;gap:5px;font-weight:500;cursor:pointer}
-    .rating-options input{accent-color:#237a45}
-    #feedbackStatus{margin-top:16px;font-weight:600}
-    #feedbackStatus.success{color:#237a45}
-    #feedbackStatus.error{color:#b42318}
-    .form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
-    @media(max-width:600px){.feedback-card{padding:22px 18px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Feedback | आपला शेतकरी</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.feedback-header{
+background:#15552f;color:white;text-align:center;padding:45px 6%;
+}
+.feedback-header h1{font-size:clamp(27px,4vw,38px);margin-bottom:10px}
+.feedback-header p{color:#e3efe4;line-height:1.6}
+.feedback-card{
+width:min(92%,650px);margin:35px auto 55px;background:white;
+padding:28px;border-radius:16px;
+box-shadow:0 8px 28px rgba(25,65,37,.09);
+}
+.feedback-card h2{color:#15552f;margin-bottom:10px}
+.feedback-note{color:#667568;font-size:14px;margin-bottom:22px}
+.form-group{margin:18px 0}
+.form-group label{
+display:block;font-weight:600;margin-bottom:8px;color:#26352a;
+}
+.form-group input,.form-group textarea{
+width:100%;padding:12px 13px;border:1px solid #d7e2d5;
+border-radius:9px;background:white;font:inherit;
+}
+.form-group textarea{min-height:120px;resize:vertical}
+.rating-options{display:flex;gap:14px;flex-wrap:wrap}
+.rating-options label{
+display:flex;align-items:center;gap:5px;font-weight:500;cursor:pointer;
+}
+.rating-options input{accent-color:#237a45}
+.form-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.form-actions button,.form-actions a{
+border:1px solid #237a45;border-radius:8px;padding:12px 18px;
+font-weight:600;cursor:pointer;text-decoration:none;
+}
+.submit-btn{background:#237a45;color:white}
+.back-btn{background:white;color:#237a45}
+#feedbackStatus{margin-top:17px;font-weight:600;line-height:1.6}
+#feedbackStatus.success{color:#237a45}
+#feedbackStatus.error{color:#b42318}
+.language-area{display:flex;justify-content:flex-end;width:min(92%,650px);margin:22px auto -20px}
+.language-btn{
+border:1px solid #237a45;background:white;color:#237a45;
+padding:8px 14px;border-radius:7px;font-weight:700;cursor:pointer;
+}
+@media(max-width:600px){
+.feedback-card{padding:22px 17px}
+.form-actions{flex-direction:column;align-items:stretch}
+.form-actions button,.form-actions a{text-align:center}
+}
+</style>
 </head>
+
 <body>
-  <nav class="navbar">
-    <a href="index.html" class="logo">🌾 आपला शेतकरी</a>
-    <ul class="nav-links">
-      <li><a href="index.html">मुख्यपृष्ठ</a></li>
-      <li><a href="products.html">भाजीपाला</a></li>
-      <li><a href="feedback.html">Feedback</a></li>
-      <li><a href="index.html#contact">संपर्क</a></li>
-    </ul>
-  </nav>
 
-  <header class="feedback-header">
-    <h1>💬 Customer Feedback</h1>
-    <p>तुमचा अनुभव आम्हाला सांगा. तुमच्या अभिप्रायामुळे आम्हाला सुधारणा करता येतील.</p>
-  </header>
+<nav class="navbar">
+<a href="index.html" class="logo">🌾 आपला शेतकरी</a>
+<ul class="nav-links">
+<li><a href="index.html" data-i18n="home">मुख्यपृष्ठ</a></li>
+<li><a href="products.html" data-i18n="products">भाजीपाला</a></li>
+<li><a href="feedback.html" data-i18n="feedback">अभिप्राय</a></li>
+<li><a href="index.html#contact" data-i18n="contact">संपर्क</a></li>
+</ul>
+</nav>
 
-  <main class="feedback-card">
-    <h2>तुमचा अभिप्राय द्या</h2>
-    <p class="feedback-note">कृपया खालील माहिती भरा. Rating 1 ते 5 स्टारमध्ये निवडा.</p>
+<div class="language-area">
+<button class="language-btn" id="languageToggle" type="button">English</button>
+</div>
 
-    <form id="feedbackForm">
-      <div class="form-group">
-        <label for="customerName">तुमचे नाव *</label>
-        <input id="customerName" name="name" type="text" maxlength="80" required placeholder="तुमचे नाव">
-      </div>
+<header class="feedback-header">
+<h1 data-i18n="heading">💬 ग्राहकांचा अभिप्राय</h1>
+<p data-i18n="description">
+तुमचा अनुभव आम्हाला सांगा. तुमच्या अभिप्रायामुळे आम्हाला सुधारणा करता येतील.
+</p>
+</header>
 
-      <div class="form-group">
-        <label for="customerPhone">मोबाईल नंबर (ऐच्छिक)</label>
-        <input id="customerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9+ -]{10,15}" maxlength="15" placeholder="मोबाईल नंबर">
-      </div>
+<main class="feedback-card">
+<h2 data-i18n="formHeading">तुमचा अभिप्राय द्या</h2>
+<p class="feedback-note" data-i18n="note">
+कृपया खालील माहिती भरा. 1 ते 5 स्टारमध्ये Rating निवडा.
+</p>
 
-      <div class="form-group">
-        <label>तुमचे Rating *</label>
-        <div class="rating-options">
-          <label><input type="radio" name="rating" value="1" required> 1 ⭐</label>
-          <label><input type="radio" name="rating" value="2"> 2 ⭐</label>
-          <label><input type="radio" name="rating" value="3"> 3 ⭐</label>
-          <label><input type="radio" name="rating" value="4"> 4 ⭐</label>
-          <label><input type="radio" name="rating" value="5"> 5 ⭐</label>
-        </div>
-      </div>
+<form id="feedbackForm">
 
-      <div class="form-group">
-        <label for="customerFeedback">तुमचा Feedback / Review *</label>
-        <textarea id="customerFeedback" name="feedback" maxlength="1000" required placeholder="तुमचा अनुभव येथे लिहा..."></textarea>
-      </div>
+<div class="form-group">
+<label for="customerName" data-i18n="nameLabel">तुमचे नाव *</label>
+<input id="customerName" name="name" type="text"
+maxlength="80" required autocomplete="name"
+data-placeholder="namePlaceholder" placeholder="तुमचे नाव">
+</div>
 
-      <div class="form-actions">
-        <button class="btn" id="submitFeedback" type="submit">Feedback Submit करा</button>
-        <a href="products.html" class="btn" style="background:#fff;color:#237a45">Products कडे जा</a>
-      </div>
-      <p id="feedbackStatus" role="status" aria-live="polite"></p>
-    </form>
-  </main>
+<div class="form-group">
+<label for="customerPhone" data-i18n="phoneLabel">मोबाईल नंबर (ऐच्छिक)</label>
+<input id="customerPhone" name="phone" type="tel"
+inputmode="tel" maxlength="15"
+pattern="[0-9+ -]{10,15}" autocomplete="tel"
+data-placeholder="phonePlaceholder" placeholder="मोबाईल नंबर">
+</div>
 
-  <footer>
-    <p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
-    <p>शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!</p>
-  </footer>
+<div class="form-group">
+<label data-i18n="ratingLabel">तुमचे Rating *</label>
+<div class="rating-options">
+<label><input type="radio" name="rating" value="1" required> 1 ⭐</label>
+<label><input type="radio" name="rating" value="2"> 2 ⭐</label>
+<label><input type="radio" name="rating" value="3"> 3 ⭐</label>
+<label><input type="radio" name="rating" value="4"> 4 ⭐</label>
+<label><input type="radio" name="rating" value="5"> 5 ⭐</label>
+</div>
+</div>
 
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwXgKn5ybby9qqj996vsCceM7v2I93gQHw8ga3Ev3BRIpGG3f44NWxtfYZWP_l32BlS/exec";
-    const form = document.getElementById("feedbackForm");
-    const statusBox = document.getElementById("feedbackStatus");
-    const submitButton = document.getElementById("submitFeedback");
+<div class="form-group">
+<label for="customerFeedback" data-i18n="feedbackLabel">
+तुमचा अभिप्राय / Review *
+</label>
+<textarea id="customerFeedback" name="feedback"
+maxlength="1000" required
+data-placeholder="feedbackPlaceholder"
+placeholder="तुमचा अनुभव येथे लिहा..."></textarea>
+</div>
 
-    form.addEventListener("submit", async function(event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
+<div class="form-actions">
+<button class="submit-btn" id="submitFeedback" type="submit"
+data-i18n="submit">अभिप्राय पाठवा</button>
 
-      const formData = new FormData(form);
-      const feedbackData = {
-        type: "feedback",
-        name: String(formData.get("name") || "").trim(),
-        phone: String(formData.get("phone") || "").trim(),
-        rating: Number(formData.get("rating")),
-        feedback: String(formData.get("feedback") || "").trim()
-      };
+<a href="products.html" class="back-btn" data-i18n="back">
+उत्पादनांकडे जा
+</a>
+</div>
 
-      if (!feedbackData.name || !feedbackData.feedback) {
-        statusBox.className = "error";
-        statusBox.textContent = "कृपया आवश्यक माहिती भरा.";
-        return;
-      }
+<p id="feedbackStatus" role="status" aria-live="polite"></p>
+</form>
+</main>
 
-      submitButton.disabled = true;
-      submitButton.textContent = "Submit होत आहे...";
-      statusBox.className = "";
-      statusBox.textContent = "तुमचा Feedback सेव्ह होत आहे...";
+<footer>
+<p>© 2026 आपला शेतकरी | Farm-to-Home Shopping Website</p>
+<p data-i18n="footerText">शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!</p>
+</footer>
 
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify(feedbackData)
-        });
-        const result = await response.json();
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwXgKn5ybby9qqj996vsCceM7v2I93gQHw8ga3Ev3BRIpGG3f44NWxtfYZWP_l32BlS/exec";
 
-        if (!result.success) throw new Error(result.error || "Feedback सेव्ह झाला नाही.");
+const translations = {
+mr:{
+home:"मुख्यपृष्ठ",products:"भाजीपाला",feedback:"अभिप्राय",contact:"संपर्क",
+heading:"💬 ग्राहकांचा अभिप्राय",
+description:"तुमचा अनुभव आम्हाला सांगा. तुमच्या अभिप्रायामुळे आम्हाला सुधारणा करता येतील.",
+formHeading:"तुमचा अभिप्राय द्या",
+note:"कृपया खालील माहिती भरा. 1 ते 5 स्टारमध्ये Rating निवडा.",
+nameLabel:"तुमचे नाव *",phoneLabel:"मोबाईल नंबर (ऐच्छिक)",
+ratingLabel:"तुमचे Rating *",
+feedbackLabel:"तुमचा अभिप्राय / Review *",
+namePlaceholder:"तुमचे नाव",
+phonePlaceholder:"मोबाईल नंबर",
+feedbackPlaceholder:"तुमचा अनुभव येथे लिहा...",
+submit:"अभिप्राय पाठवा",submitting:"पाठवत आहे...",
+back:"उत्पादनांकडे जा",
+required:"कृपया आवश्यक माहिती भरा.",
+saving:"तुमचा अभिप्राय सेव्ह होत आहे...",
+success:"धन्यवाद! तुमचा अभिप्राय यशस्वीरीत्या सेव्ह झाला.",
+error:"अभिप्राय सेव्ह झाला नाही. इंटरनेट आणि Google Sheets कनेक्शन तपासून पुन्हा प्रयत्न करा.",
+footerText:"शेतकऱ्यांकडून ग्राहकांपर्यंत — विश्वासाने!"
+},
+en:{
+home:"Home",products:"Products",feedback:"Feedback",contact:"Contact",
+heading:"💬 Customer Feedback",
+description:"Tell us about your experience. Your feedback helps us improve.",
+formHeading:"Share Your Feedback",
+note:"Please fill in the details below. Select a rating from 1 to 5 stars.",
+nameLabel:"Your Name *",phoneLabel:"Mobile Number (Optional)",
+ratingLabel:"Your Rating *",
+feedbackLabel:"Your Feedback / Review *",
+namePlaceholder:"Enter your name",
+phonePlaceholder:"Enter mobile number",
+feedbackPlaceholder:"Write your experience here...",
+submit:"Submit Feedback",submitting:"Submitting...",
+back:"Go to Products",
+required:"Please fill in all required details.",
+saving:"Your feedback is being saved...",
+success:"Thank you! Your feedback has been saved successfully.",
+error:"Feedback could not be saved. Check your internet and Google Sheets connection, then try again.",
+footerText:"From Farmers to Customers — With Trust!"
+}
+};
 
-        statusBox.className = "success";
-        statusBox.textContent = "धन्यवाद! तुमचा Feedback यशस्वीरीत्या सेव्ह झाला.";
-        form.reset();
-      } catch (error) {
-        console.error("Feedback submit error:", error);
-        statusBox.className = "error";
-        statusBox.textContent = "Feedback सेव्ह झाला नाही. इंटरनेट आणि Google Sheets connection तपासून पुन्हा प्रयत्न करा.";
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "Feedback Submit करा";
-      }
-    });
-  </script>
+let language = localStorage.getItem("aplaLanguage") || "mr";
+if(language !== "mr" && language !== "en") language = "mr";
+
+const form = document.getElementById("feedbackForm");
+const statusBox = document.getElementById("feedbackStatus");
+const submitButton = document.getElementById("submitFeedback");
+
+function t(key){
+return translations[language][key] || key;
+}
+
+function applyLanguage(){
+document.documentElement.lang = language;
+
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+element.textContent = t(element.dataset.i18n);
+});
+
+document.querySelectorAll("[data-placeholder]").forEach(element=>{
+element.placeholder = t(element.dataset.placeholder);
+});
+
+document.getElementById("languageToggle").textContent =
+language === "mr" ? "English" : "मराठी";
+}
+
+document.getElementById("languageToggle").addEventListener("click",()=>{
+language = language === "mr" ? "en" : "mr";
+localStorage.setItem("aplaLanguage",language);
+applyLanguage();
+});
+
+form.addEventListener("submit",async function(event){
+event.preventDefault();
+
+if(!form.reportValidity()) return;
+
+const formData = new FormData(form);
+
+const feedbackData = {
+type:"feedback",
+name:String(formData.get("name") || "").trim(),
+phone:String(formData.get("phone") || "").trim(),
+rating:Number(formData.get("rating")),
+feedback:String(formData.get("feedback") || "").trim()
+};
+
+if(!feedbackData.name || !feedbackData.feedback ||
+!Number.isInteger(feedbackData.rating) ||
+feedbackData.rating < 1 || feedbackData.rating > 5){
+statusBox.className = "error";
+statusBox.textContent = t("required");
+return;
+}
+
+submitButton.disabled = true;
+submitButton.textContent = t("submitting");
+statusBox.className = "";
+statusBox.textContent = t("saving");
+
+try{
+const response = await fetch(API_URL,{
+method:"POST",
+body:JSON.stringify(feedbackData)
+});
+
+const result = await response.json();
+
+if(!response.ok || !result.success){
+throw new Error(result.error || "Feedback save failed");
+}
+
+statusBox.className = "success";
+statusBox.textContent = t("success");
+form.reset();
+
+}catch(error){
+console.error("Feedback submit error:",error);
+statusBox.className = "error";
+statusBox.textContent = t("error");
+
+}finally{
+submitButton.disabled = false;
+submitButton.textContent = t("submit");
+}
+});
+
+applyLanguage();
+</script>
+
 </body>
 </html>
