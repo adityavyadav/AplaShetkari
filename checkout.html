@@ -342,16 +342,20 @@
         receiptSection.style.display = "none";
 
         try {
-          const response = await fetch(ORDER_API_URL, {
+          // Apps Script cross-origin response may be blocked by the browser.
+          // no-cors allows the simple text/plain POST to reach the Apps Script endpoint.
+          // The response is opaque, so the browser cannot confirm the Sheet write.
+          await fetch(ORDER_API_URL, {
             method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
             body: JSON.stringify(order)
           });
 
-          const result = await response.text();
-
-          if (!response.ok || result.toLowerCase().includes("error")) {
-            throw new Error(result || "Server error");
-          }
+          // Small simulated processing delay for the college-project payment flow.
+          await new Promise(resolve => setTimeout(resolve, 900));
 
           const now = new Date();
           completedOrder = {
@@ -379,7 +383,7 @@
 
           statusEl.className = "status-msg success-msg";
           statusEl.textContent =
-            "✅ Payment Successful! तुमची ऑर्डर नोंदवली गेली आहे आणि Receipt तयार आहे.";
+            "✅ Payment Successful! तुमची Receipt तयार आहे. ऑर्डरची माहिती Google Sheet कडे पाठवली आहे.";
 
           receiptSection.style.display = "block";
           whatsappOptions.style.display = "block";
@@ -387,7 +391,7 @@
 
         } catch (error) {
           console.error("Order submit error:", error);
-          statusEl.textContent = "";
+          statusEl.textContent = "ऑर्डर पाठवताना नेटवर्कची अडचण आली. इंटरनेट तपासून पुन्हा प्रयत्न करा.";
           payButton.disabled = false;
           payButton.textContent = "Pay";
         }
